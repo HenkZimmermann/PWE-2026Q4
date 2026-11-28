@@ -90,6 +90,7 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "Gib mir ein paar Idee für erste Tests"
 - "Übersetz dieses bash script [...] in ein .bat Script"
 - "Gib mir Unit Tests für unsere jwtProvider implementierung"
+- "Halte dich an das Schema der folgenden Tests, und generier Testfälle für das bearbeiten von threads und kommentaren [...]"
 
 ## Details
 
