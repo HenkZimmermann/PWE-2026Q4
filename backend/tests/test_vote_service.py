@@ -14,33 +14,37 @@ def connection(monkeypatch):
     ((0, 0), {"score": 0, "ownVote": 0}),
     (None, None),
 ])
-def test_get_thread_vote_summary(connection, row, expected):
+@pytest.mark.parametrize("target", ["thread", "comment"])
+def test_get_vote_summary(connection, row, expected, target):
     cursor = connection.cursor.return_value
     cursor.fetchone.return_value = row
 
-    assert vote_service.get_vote_summary(7, 12, "thread") == expected
+    assert vote_service.get_vote_summary(7, 12, target) == expected
 
-    cursor.execute.assert_called_once_with("sql/get_thread_vote_summary.sql", [7, 12])
+    cursor.execute.assert_called_once_with(f"sql/get_{target}_vote_summary.sql", [7, 12])
     connection.commit.assert_not_called()
     connection.close.assert_called_once()
 
-@pytest.mark.parametrize(("direction", "filename", "params"), [
-    (1, "sql/set_thread_vote.sql", [7, 1, 12]),
-    (-1, "sql/set_thread_vote.sql", [7, -1, 12]),
-    (0, "sql/delete_vote.sql", [7, 12]),
+@pytest.mark.parametrize(("target", "direction", "filename", "params"), [
+    ("thread", 1, "sql/set_thread_vote.sql", [7, 1, 12]),
+    ("thread", -1, "sql/set_thread_vote.sql", [7, -1, 12]),
+    ("thread", 0, "sql/delete_vote.sql", [7, 12]),
+    ("comment", 1, "sql/set_comment_vote.sql", [7, 1, 12]),
+    ("comment", -1, "sql/set_comment_vote.sql", [7, -1, 12]),
+    ("comment", 0, "sql/delete_comment_vote.sql", [7, 12]),
 ])
-def test_set_thread_vote_writes_and_reads_summary(connection, direction, filename, params):
+def test_set_vote_writes_and_reads_summary(connection, target, direction, filename, params):
     cursor = connection.cursor.return_value
     cursor.fetchone.return_value = (2 + direction, direction)
 
-    assert vote_service.set_vote(7, 12, direction, "thread") == {
+    assert vote_service.set_vote(7, 12, direction, target) == {
         "score": 2 + direction,
         "ownVote": direction,
     }
 
     assert cursor.execute.call_args_list == [
         call(filename, params),
-        call("sql/get_thread_vote_summary.sql", [7, 12]),
+        call(f"sql/get_{target}_vote_summary.sql", [7, 12]),
     ]
     connection.commit.assert_called_once()
     connection.close.assert_called_once()
