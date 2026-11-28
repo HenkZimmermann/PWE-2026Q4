@@ -50,6 +50,7 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "Löschroute wirft immer Fehler, findest du was [...] [...]"
 - "Wieso löscht das hier den thread nicht [...]"
 - "Wie baue ich die Comment lösch route auf, damit wir den quasi nur als gelöscht markieren, scripts: [...]"
+- "Generier für das neue Voting system Testfälle für Unittests mit nonkeypatch und FastAPI Tesclient"
 
 ### Entwicklung (Suche)
 
