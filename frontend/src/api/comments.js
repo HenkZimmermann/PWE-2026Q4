@@ -17,7 +17,6 @@ export async function createComment({threadId, message, userId}) {
         body: JSON.stringify({
             thread_id: threadId,
             message,
-            votes: 0,
             user_id: userId
         })
     });

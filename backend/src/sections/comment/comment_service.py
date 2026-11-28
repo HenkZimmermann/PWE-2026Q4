@@ -12,7 +12,6 @@ def create_comment(request: CommentModel):
             request.thread_id,
             request.parent_comment_id,
             request.message,
-            request.votes,
             request.user_id
         ])
         created_comment = cursor.fetchone()

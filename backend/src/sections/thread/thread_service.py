@@ -15,7 +15,7 @@ def get_thread_feed(limit, group_id=None):
         print("Fehler beim Abrufen des Feeds: ", e)
         return False
 
-def create_thread(request: ThreadModel):
+def create_thread(request: CreateThreadModel):
     sql = load_sql_file("sql/create_thread.sql", __file__)
     try:
         conn = get_db_connection()
@@ -23,7 +23,6 @@ def create_thread(request: ThreadModel):
         cursor.execute(sql, [
             request.message,
             request.user_id,
-            request.votes,
             request.group_id,
             request.title
         ])

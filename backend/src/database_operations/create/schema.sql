@@ -26,7 +26,6 @@ CREATE TABLE IF NOT EXISTS Threads (
     thread_id SERIAL PRIMARY KEY,
     message TEXT NOT NULL,
     user_id INT NOT NULL REFERENCES Users(user_id),
-    votes INT DEFAULT 0,
     group_id INT NOT NULL REFERENCES Groups(group_id),
     title VARCHAR(255) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -38,7 +37,6 @@ CREATE TABLE IF NOT EXISTS Comments (
     thread_id INT NOT NULL REFERENCES Threads(thread_id) ON DELETE CASCADE,
     parent_comment_id INT REFERENCES Comments(comment_id) ON DELETE CASCADE,
     message TEXT NOT NULL,
-    votes INT DEFAULT 0,
     user_id INT NOT NULL REFERENCES Users(user_id),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     deleted_at TIMESTAMP
