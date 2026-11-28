@@ -91,6 +91,7 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "Übersetz dieses bash script [...] in ein .bat Script"
 - "Gib mir Unit Tests für unsere jwtProvider implementierung"
 - "Halte dich an das Schema der folgenden Tests, und generier Testfälle für das bearbeiten von threads und kommentaren [...]"
+- "Mach das gleiche auch für das Löschen"
 
 ## Details
 
