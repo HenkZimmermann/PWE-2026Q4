@@ -1,0 +1,193 @@
+.user-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    color: var(--text);
+    min-width: 0;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.user-card:hover {
+    border-color: var(--text-soft);
+}
+
+/* Profilbereich */
+
+.user-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.user-card-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 600;
+    user-select: none;
+}
+
+.user-card-info {
+    min-width: 0;
+}
+
+.user-card-info h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.user-card-info h2 a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.user-card-info h2 a:hover {
+    text-decoration: underline;
+}
+
+.user-card-info span {
+    font-size: 12px;
+    color: var(--text-soft);
+}
+
+/* Statistiken */
+
+.user-card-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.user-card-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.user-card-stat + .user-card-stat {
+    border-left: 1px solid var(--border);
+}
+
+.user-card-stat strong {
+    color: var(--text);
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.user-card-stat span {
+    font-size: 13px;
+    color: var(--text-soft);
+}
+
+/* Aktivste Gruppe */
+
+.user-card-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px;
+    margin-top: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.user-card-group span {
+    font-size: 12px;
+    color: var(--text-soft);
+}
+
+.user-card-group strong {
+    color: var(--text);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.user-card-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas: "profil rolle aktionen";
+    align-items: center;
+    gap: 12px;
+}
+
+.user-card-avatar,
+.user-card-info {
+    grid-area: profil;
+}
+
+.user-card-info {
+    /* Platz für den 52px breiten Avatar plus Abstand */
+    margin-left: 64px;
+}
+
+.user-card-role {
+    grid-area: rolle;
+    justify-self: center;
+    color: var(--text-soft);
+    font-size: 13px;
+}
+
+.user-card-role strong {
+    font-weight: 600;
+}
+
+.user-card-buttons {
+    grid-area: aktionen;
+    justify-self: end;
+    display: flex;
+    gap: 6px;
+}
+
+.user-card-buttons button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid #cdd1d5;
+    border-radius: 8px;
+    background-color: #e9ecef;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.user-card-buttons button:hover {
+    background-color: #dce0e4;
+}
+
+.user-card-buttons button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+}
+
+
+.user-card-role {
+    padding: 4px 12px;
+    border: 1px solid #45658a;
+    border-radius: 999px;
+    background-color: #294766;
+    color: #e0efff;
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.user-card-role strong {
+    font-weight: 700;
+}
