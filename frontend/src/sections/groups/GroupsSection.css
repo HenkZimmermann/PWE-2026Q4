@@ -79,6 +79,24 @@
     background: var(--elevated-hover);
 }
 
+.group-detail-admin {
+    margin-top: 1rem;
+}
+
+.group-delete-button {
+    padding: 0.6rem 1rem;
+    border: 1px solid #b91c1c;
+    border-radius: 0.5rem;
+    background: #b91c1c;
+    color: #fff;
+    font: inherit;
+}
+
+.group-delete-button:enabled:hover {
+    border-color: #991b1b;
+    background: #991b1b;
+}
+
 .group-detail-empty-feed {
     margin-block: 1.25rem;
     padding: 1rem 1.25rem;

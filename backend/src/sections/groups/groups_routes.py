@@ -18,14 +18,18 @@ def create_group_route(request: CreateGroupModel, current_user: dict = Depends(g
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
     
 @router.delete("/groups/{group_id}")
-def delete_group_route(group_id: int):
+def delete_group_route(group_id: int, current_user: dict = Depends(get_current_user)):
+    if current_user["role"] != 1: # 1 = Admin
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Only admins can delete groups")
+
     try:
         result = delete_group_by_id(group_id)
-        if not result:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Group not found")
-        return {"message": "Group deleted successfully"}
-    except Exception as e:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+    except Exception:
+        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Group could not be deleted")
+
+    if result is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Group not found")
+    return {"message": "Group deleted successfully"}
     
 @router.put("/groups/{group_id}")
 def edit_group_route(group_id: int, request: GroupModel):

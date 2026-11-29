@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import { createGroup, getGroupById, getGroupMembershipStatus, getGroupsOverview, joinGroup, leaveGroup } from "../../api/groups";
+import { useNavigate, useParams } from "react-router-dom";
+import { createGroup, deleteGroup, getGroupById, getGroupMembershipStatus, getGroupsOverview, joinGroup, leaveGroup } from "../../api/groups";
 import { createThread, getThreadFeed } from "../../api/threads";
 import { useUser } from "../../context/UserProvider";
 import CreateGroupDialog from "../../page/CreateGroupDialog";
@@ -71,6 +71,7 @@ function GroupDetail() {
 
 function GroupDetailContent({ groupId }) {
     const { user } = useUser();
+    const navigate = useNavigate();
     const [group, setGroup] = useState();
     const [isMember, setIsMember] = useState(null);
     const [threads, setThreads] = useState(null);
@@ -159,6 +160,18 @@ function GroupDetailContent({ groupId }) {
         }
     }
 
+    async function handleDelete() {
+        if (!window.confirm(`Gruppe „${group.name}“ endgültig löschen? Alle Threads, Kommentare, Votes und Mitgliedschaften dieser Gruppe werden gelöscht.`))
+            return;
+
+        try {
+            await deleteGroup(group.id);
+            navigate("/groups", {replace: true});
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
     return (
         <div className="group-detail">
             {group && (
@@ -177,6 +190,11 @@ function GroupDetailContent({ groupId }) {
                                 onClick={isMember ? handleLeave : handleJoin}>
                                 {isMember ? "Austreten" : "Beitreten"}
                             </button>
+                        </div>
+                    )}
+                    {user.role === "Admin" && (
+                        <div className="group-detail-admin">
+                            <button className="group-delete-button" type="button" onClick={handleDelete}>Gruppe löschen</button>
                         </div>
                     )}
                 </header>
