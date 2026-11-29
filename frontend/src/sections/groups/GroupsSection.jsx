@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { getGroupById, getGroupMembershipStatus, getGroupsOverview, joinGroup, leaveGroup } from "../../api/groups";
-import { getThreadFeed } from "../../api/threads";
+import { createThread, getThreadFeed } from "../../api/threads";
+import { useUser } from "../../context/UserProvider";
+import CreateThreadDialog from "../../page/CreateThreadDialog";
+import FloatingActionButton from "../../page/FloatingActionButton";
 import GroupCard from "../../page/GroupCard";
 import ThreadCard from "../../page/ThreadCard";
 import "./GroupsSection.css";
@@ -52,11 +55,13 @@ function GroupDetail() {
 }
 
 function GroupDetailContent({ groupId }) {
+    const { user } = useUser();
     const [group, setGroup] = useState();
     const [isMember, setIsMember] = useState(null);
     const [threads, setThreads] = useState(null);
     const [hasMore, setHasMore] = useState(false);
     const [feedRequest, setFeedRequest] = useState({limit: feedStep});
+    const [showCreateForm, setShowCreateForm] = useState(false);
     const loadedGroupId = group?.id;
 
     useEffect(() => {
@@ -111,6 +116,12 @@ function GroupDetailContent({ groupId }) {
 
     function loadMoreThreads() {
         setFeedRequest({limit: threads.length + feedStep});
+    }
+
+    // Neuen Thread erstellen und den Gruppenfeed aktualisieren
+    async function handleCreate({title, content, groupId}) {
+        await createThread({title, content, groupId, userId: user.id});
+        setFeedRequest((request) => ({limit: request.limit}));
     }
 
     // Beitritt
@@ -172,6 +183,14 @@ function GroupDetailContent({ groupId }) {
                         <button className="group-detail-load-more" type="button" onClick={loadMoreThreads}>Weitere Beiträge laden</button>
                     )}
                 </section>
+            )}
+
+            {/* Threads erstellen, nur diese Gruppe erlauben */}
+            {group && showCreateForm && (
+                <CreateThreadDialog groups={[group]} onCreate={handleCreate} onClose={() => setShowCreateForm(false)}/>
+            )}
+            {group && (
+                <FloatingActionButton onClick={() => setShowCreateForm(true)} content="+" />
             )}
         </div>
     );
