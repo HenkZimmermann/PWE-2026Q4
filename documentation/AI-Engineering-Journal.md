@@ -60,6 +60,9 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "Gib mir eine grobe SQL Abfrage um Thread Titel via String zu durchsuchen"
 - "Wie könnte ich so simpel wie möglich Suchergebnisse in Text finden und markieren"
 - "Skizzier mir den besten und schnellsten Weg, um in React Markdown Formatierung aus Text zu entfernen"
+- "So baue ich grade die Thread cards auf, was wäre hier der beste Weg um einen Autor link einzubetten ohne die card zu zerschießen [...]"
+- "So sehen Schem und abfragen für Thread suche aus, übertrag das mal auf User [...]"
+- "Wie kann ich in dieser JSX Datei am besten verschiedene Suchtypen unterscheiden (zb threads ODER User) [...]"
 
 ### Entwicklung (Login / Registrierung)
 

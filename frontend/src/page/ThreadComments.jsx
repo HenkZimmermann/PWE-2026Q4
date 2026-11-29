@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { createComment, deleteComment, editComment, getThreadComments } from "../api/comments";
 import { useUser } from "../context/UserProvider";
 import MarkdownContent, { MarkdownHint } from "./MarkdownContent";
@@ -93,7 +94,7 @@ export default function ThreadComments({threadId, onCommentCreated, onCommentDel
             {comments?.map((comment) => (
                 <article className="thread-comment" key={comment.id}>
                     <header>
-                        <strong>{comment.authorName}</strong>
+                        <strong><Link to={`/users/${comment.authorId}`}>{comment.authorName}</Link></strong>
                         {comment.publishedAt && (
                             <time dateTime={comment.publishedAt}>{comment.publishedAt.slice(0, 10)}</time>
                         )}

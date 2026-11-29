@@ -41,3 +41,12 @@ export async function getAllUsers(){
     const data =response.json()
     return data;
 }
+
+export async function searchUsers(term, limit) {
+    const params = new URLSearchParams({search_term: term, limit});
+    const response = await fetch(apiBaseUrl + "/users/search?" + params);
+    if (!response.ok)
+        throw new Error("Benutzersuche konnte nicht geladen werden.");
+
+    return response.json();
+}

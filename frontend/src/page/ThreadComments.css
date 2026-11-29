@@ -51,6 +51,15 @@
     font-size: 0.875rem;
 }
 
+.thread-comment header a {
+    color: inherit;
+    text-decoration-color: var(--accent-dark);
+}
+
+.thread-comment header a:hover {
+    color: var(--accent-light);
+}
+
 .thread-comment time {
     color: var(--text-soft);
 }
