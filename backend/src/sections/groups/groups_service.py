@@ -24,16 +24,16 @@ def create_group(request: CreateGroupModel, user_id: int):
     
 def delete_group_by_id(group_id: int):
     sql = load_sql_file("sql/delete_group_by_id.sql", __file__)
+    conn = get_db_connection()
     try:
-        conn = get_db_connection()
         cursor = conn.cursor()
-        cursor.execute(sql, [group_id])
+        cursor.execute(sql, {"group_id": group_id})
+        deleted_group = cursor.fetchone()
         conn.commit()
         cursor.close()
-        return True
-    except Exception as e:
-        print("Fehler beim Löschen der Gruppe: ", e)
-        return False
+        return deleted_group
+    finally:
+        conn.close()
     
 def edit_group_by_id(group_id: int, request: GroupModel):
     sql = load_sql_file("sql/edit_group_by_id.sql", __file__)

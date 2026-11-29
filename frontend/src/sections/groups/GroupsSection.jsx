@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import { createGroup, getGroupById, getGroupMembershipStatus, getGroupsOverview, joinGroup, leaveGroup } from "../../api/groups";
+import { useNavigate, useParams } from "react-router-dom";
+import { createGroup, deleteGroup, getGroupById, getGroupMembershipStatus, getGroupsOverview, joinGroup, leaveGroup } from "../../api/groups";
 import { createThread, getThreadFeed } from "../../api/threads";
 import { useUser } from "../../context/UserProvider";
 import CreateGroupDialog from "../../page/CreateGroupDialog";
@@ -71,6 +71,7 @@ function GroupDetail() {
 
 function GroupDetailContent({ groupId }) {
     const { user } = useUser();
+    const navigate = useNavigate();
     const [group, setGroup] = useState();
     const [isMember, setIsMember] = useState(null);
     const [threads, setThreads] = useState(null);
@@ -78,6 +79,7 @@ function GroupDetailContent({ groupId }) {
     const [feedRequest, setFeedRequest] = useState({limit: feedStep});
     const [showCreateForm, setShowCreateForm] = useState(false);
     const loadedGroupId = group?.id;
+    const isAdmin = user.role === "Admin";
 
     useEffect(() => {
         let active = true;
@@ -159,6 +161,18 @@ function GroupDetailContent({ groupId }) {
         }
     }
 
+    async function handleDelete() {
+        if (!window.confirm(`Gruppe „${group.name}“ endgültig löschen? Alle Threads, Kommentare, Votes und Mitgliedschaften dieser Gruppe werden gelöscht.`))
+            return;
+
+        try {
+            await deleteGroup(group.id);
+            navigate("/groups", {replace: true});
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
     return (
         <div className="group-detail">
             {group && (
@@ -168,15 +182,21 @@ function GroupDetailContent({ groupId }) {
                     <h1>{group.name}</h1>
                     {group.description && <p className="group-detail-description">{group.description}</p>}
 
-                    {/* Entweder Austritt oder Eintritt Button Anzeigen */}
-                    {isMember !== null && (
+                    {(isMember !== null || isAdmin) && (
                         <div className="group-detail-membership">
                             {isMember && <span>Du bist Mitglied</span>}
-                            <button
-                                className={isMember ? "group-membership-button group-membership-button-secondary" : "group-membership-button"} type="button"
-                                onClick={isMember ? handleLeave : handleJoin}>
-                                {isMember ? "Austreten" : "Beitreten"}
-                            </button>
+                            <div className="group-detail-actions">
+                                {isMember !== null && (
+                                    <button
+                                        className={isMember ? "group-membership-button group-membership-button-secondary" : "group-membership-button"} type="button"
+                                        onClick={isMember ? handleLeave : handleJoin}>
+                                        {isMember ? "Austreten" : "Beitreten"}
+                                    </button>
+                                )}
+                                {isAdmin && (
+                                    <button className="group-delete-button" type="button" onClick={handleDelete}>Gruppe löschen</button>
+                                )}
+                            </div>
                         </div>
                     )}
                 </header>

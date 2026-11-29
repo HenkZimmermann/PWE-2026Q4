@@ -118,6 +118,10 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "Ich hab den Aufbau der Detail Seite überarbeitet, prüf das mal und mach schönes CSS dafür: [...]"
 - "Was bräuchte ich alles, damit wir jetzt noch gruppen erstellen können? Ohne zu viel neu zu bauen"
 - "Kannst du das in ein Statement zusammenfassen, dass die Gruppe erstellt und der user beitritt?"
+- "Wir haben die User cards überarbeitet, kannst du eine eigene css style aus der vorherigen card für Gruppen machen? Vorher: [...]"
+- "pass diese SQL Statements an, dass im aktuellen Schem die Gruppen und Inhalte richtig gelöscht werden [...]"
+- "Ich brauche hier einen weiteren Button für das Löschen, style den richtig rein [...]"
+- "Kriegen wir die Buttons in eine Reihe?"
 
 ## Details
 

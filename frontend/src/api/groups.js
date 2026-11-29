@@ -49,6 +49,17 @@ export async function createGroup({name, category, description}) {
         throw new Error("Die Gruppe konnte nicht erstellt werden.");
 }
 
+export async function deleteGroup(groupId) {
+    const token = localStorage.getItem("accessToken");
+    const response = await fetch(apiBaseUrl + "/groups/" + encodeURIComponent(groupId), {
+        method: "DELETE",
+        headers: {Authorization: `Bearer ${token}`},
+    });
+
+    if (!response.ok)
+        throw new Error("Die Gruppe konnte nicht gelöscht werden.");
+}
+
 export async function getGroupMembershipStatus(groupId) {
     const token = localStorage.getItem("accessToken");
     const response = await fetch(apiBaseUrl + "/member_of/status/" + encodeURIComponent(groupId), {
