@@ -1,5 +1,18 @@
 from src.utils import get_db_connection, load_sql_file
 
+def get_group_membership_status(user_id: int, group_id: int):
+    sql = load_sql_file("sql/get_group_membership_status.sql", __file__)
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute(sql, [user_id, group_id])
+        membership = cursor.fetchone()
+        cursor.close()
+        return membership
+    except Exception as e:
+        print("Fehler beim Abrufen des Mitgliedsstatus: ", e)
+        return False
+
 def create_group_membership(user_id: int, group_id: int):
     sql = load_sql_file("sql/create_group_membership.sql", __file__)
     try:

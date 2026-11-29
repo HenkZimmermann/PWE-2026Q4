@@ -1,7 +1,18 @@
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
+from src.security.jwtProvider import get_current_user
 from src.sections.member_of.member_of_service import *
 
 router = APIRouter()
+
+@router.get("/member_of/status/{group_id}")
+def get_group_membership_status_route(group_id: int, current_user: dict = Depends(get_current_user)):
+    try:
+        membership = get_group_membership_status(current_user["user_id"], group_id)
+        if membership is False:
+            raise ValueError("Group membership could not be loaded")
+        return {"isMember": membership[0]}
+    except Exception as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
 
 @router.post("/member_of/create")
 def create_group_membership_route(user_id: int, group_id: int):

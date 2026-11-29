@@ -32,3 +32,15 @@ export async function getGroupById(groupId) {
     const [id, name, category, , , description] = await response.json();
     return { id, name, category, description };
 }
+
+export async function getGroupMembershipStatus(groupId) {
+    const token = localStorage.getItem("accessToken");
+    const response = await fetch(apiBaseUrl + "/member_of/status/" + encodeURIComponent(groupId), {
+        headers: {Authorization: `Bearer ${token}`},
+    });
+
+    if (!response.ok)
+        throw new Error("Mitgliedsstatus konnte nicht geladen werden.");
+
+    return response.json();
+}

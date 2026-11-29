@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { getGroupById, getGroupsOverview } from "../../api/groups";
+import { getGroupById, getGroupMembershipStatus, getGroupsOverview } from "../../api/groups";
 import GroupCard from "../../page/GroupCard";
 import "./GroupsSection.css";
 
+// Haupt ansicht / Card Übersicht
 function Element() {
     const [groups, setGroups] = useState(null);
 
@@ -39,14 +40,18 @@ function Element() {
     );
 }
 
+// Detail Ansicht Subroute
 function GroupDetail() {
     const { groupId } = useParams();
     const [group, setGroup] = useState();
+    const [isMember, setIsMember] = useState(false);
 
     useEffect(() => {
         let active = true;
         setGroup(undefined);
+        setIsMember(false);
 
+        // Gruppe Abfragen
         getGroupById(groupId)
             .then((group) => {
                 if (active)
@@ -58,6 +63,14 @@ function GroupDetail() {
                     setGroup(null);
                 }
             });
+
+        // Mitglied Status Abfragen
+        getGroupMembershipStatus(groupId)
+            .then(({ isMember }) => {
+                if (active)
+                    setIsMember(isMember);
+            })
+            .catch((error) => console.error(error));
 
         return () => {
             active = false;
@@ -71,6 +84,7 @@ function GroupDetail() {
                     <h1>{group.name}</h1>
                     <p>{group.category}</p>
                     {group.description && <p>{group.description}</p>}
+                    {isMember && <p>Du bist Mitglied</p>}
                 </div>
             )}
         </div>

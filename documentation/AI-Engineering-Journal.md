@@ -97,6 +97,7 @@ zur schnellen Recherche und Analyse von Fehlern.
 
 - "Entwickel eine SQL Abfrage um die existierenden gruppen aus diesem Schema abzufragen [...]"
 - "Übertrag die styles der user Cards als neue Gruppen Card [...]"
+- "Für dieses Schema eine Abfrage, ob ein User Teil einer Gruppe ist und eins fürs Beitreten zur Gruppe [...]"
 
 ## Details
 
