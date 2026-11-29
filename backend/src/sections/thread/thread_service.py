@@ -15,7 +15,7 @@ def get_thread_feed(limit, group_id=None):
         print("Fehler beim Abrufen des Feeds: ", e)
         return False
 
-def create_thread(request: ThreadModel):
+def create_thread(request: CreateThreadModel):
     sql = load_sql_file("sql/create_thread.sql", __file__)
     try:
         conn = get_db_connection()
@@ -23,7 +23,6 @@ def create_thread(request: ThreadModel):
         cursor.execute(sql, [
             request.message,
             request.user_id,
-            request.votes,
             request.group_id,
             request.title
         ])
@@ -35,38 +34,41 @@ def create_thread(request: ThreadModel):
         print("Fehler beim Erstellen des Threads: ", e)
         return False
     
-def delete_thread_by_id(thread_id: int):
+def delete_thread_by_id(thread_id: int, user_id: int, is_admin: bool):
     sql = load_sql_file("sql/delete_thread_by_id.sql", __file__)
+    conn = get_db_connection()
     try:
-        conn = get_db_connection()
         cursor = conn.cursor()
+        cursor.execute("SELECT user_id FROM threads WHERE thread_id = %s FOR UPDATE", [thread_id])
+        thread = cursor.fetchone()
+        if thread is None:
+            return None
+        if thread[0] != user_id and not is_admin:
+            return False
+
         cursor.execute(sql, [thread_id])
         conn.commit()
-        cursor.close()
         return True
-    except Exception as e:
-        print("Fehler beim Löschen des Threads: ", e)
-        return False
+    finally:
+        conn.close()
     
-def edit_thread_by_id(thread_id: int, request: ThreadModel):
+def edit_thread_by_id(thread_id: int, request: EditThreadModel, user_id: int, is_admin: bool):
     sql = load_sql_file("sql/edit_thread_by_id.sql", __file__)
+    conn = get_db_connection()
     try:
-        conn = get_db_connection()
         cursor = conn.cursor()
-        cursor.execute(sql, [
-            request.group_id,
-            request.title,
-            request.message,
-            request.votes,
-            request.user_id,
-            thread_id
-        ])
+        cursor.execute("SELECT user_id FROM threads WHERE thread_id = %s FOR UPDATE", [thread_id])
+        thread = cursor.fetchone()
+        if thread is None:
+            return None
+        if thread[0] != user_id and not is_admin:
+            return False
+
+        cursor.execute(sql, [request.title, request.message, thread_id])
         conn.commit()
-        cursor.close()
         return True
-    except Exception as e:
-        print("Fehler beim Bearbeiten des Threads: ", e)
-        return False
+    finally:
+        conn.close()
     
 def search_threads(term, limit, group_id=None):
     sql = load_sql_file("sql/search_threads.sql", __file__)

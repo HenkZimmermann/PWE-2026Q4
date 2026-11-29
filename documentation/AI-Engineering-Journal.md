@@ -25,12 +25,14 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "Erstelle mir für meine User Statistiken noch ein passendes CSS zum designen."
 - "Anbei ist meine .JSX Datei für das bearbeiten zum Anzeigen des Userprofils inkl. Bearbeitungs Dialog. Scheribe dafür eine CSS Datei."
 - "Wie bekomme ich Benutzername, E-Mail, Rolle und User-ID gleichmäßig nebeneinander in eine Card, sodass unter jeder Beschriftung der jeweilige Wert steht? Die Überschrift ‚Mein Profil‘ soll mittig über der Card stehen."
+- "Guck dir mal diese css dateien an, wir haben hier Elemente die nicht zum style der restlichen website passen, verbesser das mal [...]"
 
 ### Debugging von schweren Fehlern
 
 - "Ich versuche [...] zu installieren und kriege diesen Fehler: [...]"
 - "React wirft diesen Fehler [...]"
 - "Meine React App findet die neu hinzugefügten JS packages nicht"
+
 ### Entwicklung (Dashboard)
 
 - "Wie kann ich das aktuelle Datum in jsx verarbeiten"
@@ -42,6 +44,13 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "Gib mir eine grobe SQL Abfrage um Thread Titel via String zu durchsuchen"
 - "Wie kann ich mit react markdown render ohne viel Aufwand"
 - "Schreib dieses seed script neu mit mehr daten und markdown Inhalten [...]"
+- "Gib mir Ideen für Vote Buttons wie bei Reddit. Gibts dafür ASCII Zeichen? Oder bessere Alternativen"
+- "Gib mir für diese Routen passende SQL statements [...]"
+- "Nimm diese SQL statements der thread votes [...] und pass die an für Kommentare"
+- "Löschroute wirft immer Fehler, findest du was [...] [...]"
+- "Wieso löscht das hier den thread nicht [...]"
+- "Wie baue ich die Comment lösch route auf, damit wir den quasi nur als gelöscht markieren, scripts: [...]"
+- "Generier für das neue Voting system Testfälle für Unittests mit nonkeypatch und FastAPI Tesclient"
 
 ### Entwicklung (Suche)
 
@@ -67,7 +76,6 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "Beim Bearbeiten erreicht PUT /users/1 das Backend, aber FastAPI antwortet mit 422. Der Dialog übergibt onSave({ username, email }), während meine Funktion handleSave(username, email) erwartet. Warum kommt username als Objekt an und email fehlt im JSON?" 
 - "Mein Dialog ruft onDelete() auf, und in der Profilseite steht handleDelete({id}). Warum bekomme ich TypeError: (destructured parameter) is undefined, obwohl die User-ID im Profil angezeigt wird?"
 
-
 ### Entwicklung (User Statistiken)
 
 - "Ich möchte verschiedene Statistiken der Benutzer des Forums auswerten und anzeigen lassen, wie das Beitrittsdatum, die Anzahl an Threads oder Kommentaren. Was für interessante Statistiken kann man aus meinem Datenbankschema noch hervorheben?"
@@ -76,9 +84,14 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "Kannst du die Anzahl an Threads und Kommentaren pro woche noch als Balkendiagramm darstellen?"
 - "Füg mir unter den Statistiken noch ein Link zu dem letzen Thread des Users ein."
 
+### Emtwicklung (Tests)
 
-
-
+- "Welche Möglichkeiten für Tests würden in unser Projekt passen?"
+- "Gib mir ein paar Idee für erste Tests"
+- "Übersetz dieses bash script [...] in ein .bat Script"
+- "Gib mir Unit Tests für unsere jwtProvider implementierung"
+- "Halte dich an das Schema der folgenden Tests, und generier Testfälle für das bearbeiten von threads und kommentaren [...]"
+- "Mach das gleiche auch für das Löschen"
 
 ## Details
 
