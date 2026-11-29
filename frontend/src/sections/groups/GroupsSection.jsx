@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { getGroupById, getGroupMembershipStatus, getGroupsOverview, joinGroup, leaveGroup } from "../../api/groups";
+import { getThreadFeed } from "../../api/threads";
 import GroupCard from "../../page/GroupCard";
+import ThreadCard from "../../page/ThreadCard";
 import "./GroupsSection.css";
 
 // Haupt ansicht / Card Übersicht
@@ -49,6 +51,8 @@ function GroupDetail() {
 function GroupDetailContent({ groupId }) {
     const [group, setGroup] = useState();
     const [isMember, setIsMember] = useState(null);
+    const [threads, setThreads] = useState(null);
+    const loadedGroupId = group?.id;
 
     useEffect(() => {
         let active = true;
@@ -78,6 +82,25 @@ function GroupDetailContent({ groupId }) {
             active = false;
         };
     }, [groupId]);
+
+    // Die neuesten Threads der Gruppe laden
+    useEffect(() => {
+        if (loadedGroupId === undefined)
+            return;
+
+        let active = true;
+
+        getThreadFeed(10, loadedGroupId)
+            .then((page) => {
+                if (active)
+                    setThreads(page.threads);
+            })
+            .catch((error) => console.error(error));
+
+        return () => {
+            active = false;
+        };
+    }, [loadedGroupId]);
 
     // Beitritt
     async function handleJoin() {
@@ -115,6 +138,16 @@ function GroupDetailContent({ groupId }) {
                         </button>
                     )}
                 </div>
+            )}
+            {threads && (
+                <section aria-label="Beiträge der Gruppe">
+                    {threads.length === 0 && (
+                        <p role="status">In dieser Gruppe gibt es noch keine Beiträge.</p>
+                    )}
+                    {threads.map((thread) => (
+                        <ThreadCard key={thread.id} thread={thread} preview />
+                    ))}
+                </section>
             )}
         </div>
     );
