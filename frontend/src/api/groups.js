@@ -23,3 +23,12 @@ export async function getGroupsOverview() {
 
     return data;
 }
+
+export async function getGroupById(groupId) {
+    const response = await fetch(apiBaseUrl + "/groups/id/" + encodeURIComponent(groupId));
+    if (!response.ok)
+        throw new Error("Gruppe konnte nicht geladen werden.");
+
+    const [id, name, category, , , description] = await response.json();
+    return { id, name, category, description };
+}

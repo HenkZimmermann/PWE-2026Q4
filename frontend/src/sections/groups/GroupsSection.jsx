@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { getGroupsOverview } from "../../api/groups";
+import { useParams } from "react-router-dom";
+import { getGroupById, getGroupsOverview } from "../../api/groups";
 import GroupCard from "../../page/GroupCard";
 import "./GroupsSection.css";
 
@@ -38,15 +39,50 @@ function Element() {
     );
 }
 
+function GroupDetail() {
+    const { groupId } = useParams();
+    const [group, setGroup] = useState();
+
+    useEffect(() => {
+        let active = true;
+        setGroup(undefined);
+
+        getGroupById(groupId)
+            .then((group) => {
+                if (active)
+                    setGroup(group);
+            })
+            .catch((error) => {
+                if (active) {
+                    console.error(error);
+                    setGroup(null);
+                }
+            });
+
+        return () => {
+            active = false;
+        };
+    }, [groupId]);
+
+    return (
+        <div className="groups-section">
+            {group && (
+                <div>
+                    <h1>{group.name}</h1>
+                    <p>{group.category}</p>
+                    {group.description && <p>{group.description}</p>}
+                </div>
+            )}
+        </div>
+    );
+}
+
 export const GroupsSection = {
     title: "Gruppen",
     icon: "🗂️",
     url: "/groups",
     subUrls: [
-        /*{
-        url: "...",
-        element: <... />
-        }*/
+        { url: "/groups/:groupId", element: <GroupDetail /> }
     ],
     showInSidebar: true,
     element: <Element />
