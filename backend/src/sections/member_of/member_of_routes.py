@@ -25,9 +25,9 @@ def create_group_membership_route(group_id: int, current_user: dict = Depends(ge
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
     
 @router.delete("/member_of/delete")
-def delete_group_membership_route(user_id: int, group_id: int):
+def delete_group_membership_route(group_id: int, current_user: dict = Depends(get_current_user)):
     try:
-        result = delete_group_membership(user_id, group_id)
+        result = delete_group_membership(current_user["user_id"], group_id)
         if not result:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Group membership not found")
         return {"message": "Group membership deleted successfully"}

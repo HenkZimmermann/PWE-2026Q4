@@ -56,3 +56,15 @@ export async function joinGroup(groupId) {
     if (!response.ok)
         throw new Error("Der Gruppe konnte nicht beigetreten werden.");
 }
+
+export async function leaveGroup(groupId) {
+    const token = localStorage.getItem("accessToken");
+    const params = new URLSearchParams({group_id: groupId});
+    const response = await fetch(apiBaseUrl + "/member_of/delete?" + params, {
+        method: "DELETE",
+        headers: {Authorization: `Bearer ${token}`},
+    });
+
+    if (!response.ok)
+        throw new Error("Die Gruppe konnte nicht verlassen werden.");
+}

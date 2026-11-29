@@ -100,6 +100,7 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "Für dieses Schema eine Abfrage, ob ein User Teil einer Gruppe ist und eins fürs Beitreten zur Gruppe [...]"
 - "Hier einmal Styles für den Button ausgeben [...]"
 - "Mach den SQL code so, dass der beitritt nur passiert wenn es ihn noch nicht gibt [...]"
+- "Das Gleiche jetzt auchz nochmal analog für den Austritt"
 
 ## Details
 
