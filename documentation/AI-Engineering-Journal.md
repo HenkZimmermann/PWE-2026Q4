@@ -101,6 +101,7 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "Hier einmal Styles für den Button ausgeben [...]"
 - "Mach den SQL code so, dass der beitritt nur passiert wenn es ihn noch nicht gibt [...]"
 - "Das Gleiche jetzt auchz nochmal analog für den Austritt"
+- "Ich hab den Aufbau der Detail Seite überarbeitet, prüf das mal und mach schönes CSS dafür: [...]"
 
 ## Details
 

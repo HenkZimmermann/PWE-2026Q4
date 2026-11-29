@@ -123,27 +123,35 @@ function GroupDetailContent({ groupId }) {
     }
 
     return (
-        <div className="groups-section">
+        <div className="group-detail">
             {group && (
-                <div>
+                <header className="group-detail-header">
+                    {/* Details der Gruppe */}
+                    <p className="group-detail-category">{group.category}</p>
                     <h1>{group.name}</h1>
-                    <p>{group.category}</p>
-                    {group.description && <p>{group.description}</p>}
-                    {isMember && <p>Du bist Mitglied</p>}
+                    {group.description && <p className="group-detail-description">{group.description}</p>}
 
                     {/* Entweder Austritt oder Eintritt Button Anzeigen */}
                     {isMember !== null && (
-                        <button className="group-membership-button" type="button" onClick={isMember ? handleLeave : handleJoin}>
-                            {isMember ? "Austreten" : "Beitreten"}
-                        </button>
+                        <div className="group-detail-membership">
+                            {isMember && <span>Du bist Mitglied</span>}
+                            <button
+                                className={isMember ? "group-membership-button group-membership-button-secondary" : "group-membership-button"} type="button"
+                                onClick={isMember ? handleLeave : handleJoin}>
+                                {isMember ? "Austreten" : "Beitreten"}
+                            </button>
+                        </div>
                     )}
-                </div>
+                </header>
             )}
             {threads && (
                 <section aria-label="Beiträge der Gruppe">
+                    {/* Keine Beiträge? */}
                     {threads.length === 0 && (
-                        <p role="status">In dieser Gruppe gibt es noch keine Beiträge.</p>
+                        <p className="group-detail-empty-feed" role="status">In dieser Gruppe gibt es noch keine Beiträge.</p>
                     )}
+                    
+                    {/* Beiträge Anzeigen */}
                     {threads.map((thread) => (
                         <ThreadCard key={thread.id} thread={thread} preview />
                     ))}
