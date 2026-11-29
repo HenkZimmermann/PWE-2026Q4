@@ -2,20 +2,18 @@ name: pwe-forum
 
 services:
   frontend:
-    build:
-      context: ../frontend
-      dockerfile: Dockerfile.prod
+    image: ghcr.io/henkzimmermann/pwe-2026q4-frontend:${PWE_IMAGE_TAG:-main}
     ports:
-      - "8080:80"
+      - "5173:80"
     depends_on:
       - backend
     restart: unless-stopped
 
   backend:
-    build: ../backend
+    image: ghcr.io/henkzimmermann/pwe-2026q4-backend:${PWE_IMAGE_TAG:-main}
     environment:
-      DB_HOST: db
-      DB_PORT: "5432"
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
       POSTGRES_DB: pwe
       POSTGRES_USER: pweuser
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD fehlt}
@@ -41,3 +39,4 @@ services:
 
 volumes:
   postgres_data:
+
