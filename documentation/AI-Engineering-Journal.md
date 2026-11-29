@@ -96,7 +96,7 @@ zur schnellen Recherche und Analyse von Fehlern.
 ### Emtwicklung (Gruppen)
 
 - "Entwickel eine SQL Abfrage um die existierenden gruppen aus diesem Schema abzufragen [...]"
-
+- "Übertrag die styles der user Cards als neue Gruppen Card [...]"
 
 ## Details
 
