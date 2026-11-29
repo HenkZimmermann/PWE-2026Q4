@@ -1,24 +1,24 @@
 import { Link } from "react-router-dom";
-import "./UserCard.css";
+import "./GroupCard.css";
 
 // Card Ansicht von einer Gruppe
 export default function GroupCard({ group }) {
     return (
-        <article className="user-card">
+        <article className="group-card">
             {/* Gruppenname klickbar */}
-            <header className="user-card-header">
-                <div className="user-card-info">
+            <header className="group-card-header">
+                <div className="group-card-info">
                     <h2><Link to={`/groups/${group.id}`}>{group.name}</Link></h2>
                 </div>
             </header>
 
             {/* Gruppen Statistiken */}
-            <div className="user-card-stats">
-                <div className="user-card-stat">
+            <div className="group-card-stats">
+                <div className="group-card-stat">
                     <strong>{group.threadCount ?? 0}</strong>
                     <span>Threads</span>
                 </div>
-                <div className="user-card-stat">
+                <div className="group-card-stat">
                     <strong>{group.memberCount ?? 0}</strong>
                     <span>Mitglieder</span>
                 </div>
