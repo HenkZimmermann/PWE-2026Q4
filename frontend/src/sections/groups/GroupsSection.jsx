@@ -6,6 +6,9 @@ import GroupCard from "../../page/GroupCard";
 import ThreadCard from "../../page/ThreadCard";
 import "./GroupsSection.css";
 
+// Wieviele Threads pro ladevorgange geladen werden
+const feedStep = 10;
+
 // Haupt ansicht / Card Übersicht
 function Element() {
     const [groups, setGroups] = useState(null);
@@ -52,6 +55,8 @@ function GroupDetailContent({ groupId }) {
     const [group, setGroup] = useState();
     const [isMember, setIsMember] = useState(null);
     const [threads, setThreads] = useState(null);
+    const [hasMore, setHasMore] = useState(false);
+    const [feedRequest, setFeedRequest] = useState({limit: feedStep});
     const loadedGroupId = group?.id;
 
     useEffect(() => {
@@ -90,17 +95,23 @@ function GroupDetailContent({ groupId }) {
 
         let active = true;
 
-        getThreadFeed(10, loadedGroupId)
+        getThreadFeed(feedRequest.limit, loadedGroupId)
             .then((page) => {
-                if (active)
+                if (active) {
                     setThreads(page.threads);
+                    setHasMore(page.hasMore);
+                }
             })
             .catch((error) => console.error(error));
 
         return () => {
             active = false;
         };
-    }, [loadedGroupId]);
+    }, [loadedGroupId, feedRequest]);
+
+    function loadMoreThreads() {
+        setFeedRequest({limit: threads.length + feedStep});
+    }
 
     // Beitritt
     async function handleJoin() {
@@ -155,6 +166,11 @@ function GroupDetailContent({ groupId }) {
                     {threads.map((thread) => (
                         <ThreadCard key={thread.id} thread={thread} preview />
                     ))}
+
+                    {/* Mehr Threads laden */}
+                    {hasMore && (
+                        <button className="group-detail-load-more" type="button" onClick={loadMoreThreads}>Weitere Beiträge laden</button>
+                    )}
                 </section>
             )}
         </div>
