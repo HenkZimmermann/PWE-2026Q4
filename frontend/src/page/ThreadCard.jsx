@@ -63,7 +63,7 @@ export default function ThreadCard({thread, preview = false, searchTerm = "", on
             {/* Gruppe, Author und Datum */}
             <header className="thread-card-meta">
                 <strong>{thread.groupName}</strong>
-                <span>von {thread.authorName}</span>
+                <span>von <Link to={`/users/${thread.authorId}`} onClick={onOpen}>{thread.authorName}</Link></span>
                 {thread.publishedAt && (
                     <time dateTime={thread.publishedAt}>{thread.publishedAt.slice(0, 10)}</time>
                 )}
