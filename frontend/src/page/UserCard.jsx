@@ -51,8 +51,7 @@ export default function UserCard({ followedUser , onReload}) {
             cancelled = true;
         };
     }, [user.userId, followsUserId]);
-
-    
+    //Follow Status verädern
     async function onToggleFollows() {
         try {
             await toggelFollows(user.id, followsUserId);
@@ -62,6 +61,7 @@ export default function UserCard({ followedUser , onReload}) {
             console.error("Follow Status konnte nicht geändert werden:", error);
         }
     }
+    // Löschen von Benutzern
     async function onDelete(){
         if (!window.confirm("Möchtest du diesen nutzer dauerhaft löschen?")) {
             return;
@@ -79,7 +79,6 @@ export default function UserCard({ followedUser , onReload}) {
         if (user.roleId<3){
             isAllowedToDelete = true;
         }
-
         return(
             <>
                 <button type="button" onClick={onToggleFollows}>{isFollowing?"➕":"➖"}</button>
@@ -88,7 +87,6 @@ export default function UserCard({ followedUser , onReload}) {
         )
     }
     
-
     return (
         <article className="user-card">
             <header className="user-card-header">
