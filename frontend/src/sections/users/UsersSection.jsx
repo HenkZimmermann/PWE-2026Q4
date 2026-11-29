@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getAllUsers } from "../../api/user";
+import userStatistics from "../../page/UserStatistics"
 import UserCard from "../../page/UserCard";
 import "./UsersSection.css";
 import ProfileStats from "../../page/UserStatistics";
