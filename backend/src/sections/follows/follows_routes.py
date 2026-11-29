@@ -42,3 +42,24 @@ def get_all_users_user_id_follows_route(user_id: int):
         return follows
     except Exception as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+    
+@router.get("/follows/following/{user_id}/{followed_user_id}")
+def get_all_users_user_id_follows_route(user_id: int,followed_user_id: int):
+    try:
+        follows = get_followed_status(user_id,followed_user_id)
+        return follows
+    except Exception as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+
+@router.get("/follows/toggle/{user_id}/{followed_user_id}")
+def set_toggle_follows_route(user_id: int,followed_user_id: int):
+    try:
+        follows = get_followed_status(user_id,followed_user_id)
+        print(follows)
+        if follows:
+            result = delete_follower(user_id, followed_user_id)
+        else:
+            result = create_follower(user_id, followed_user_id)
+        return result
+    except Exception as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))

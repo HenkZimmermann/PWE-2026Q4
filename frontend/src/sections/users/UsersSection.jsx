@@ -9,28 +9,23 @@ import { useParams } from "react-router-dom";
 function Element() {
     const [users, setUsers] = useState(null);
     const [error, setError] = useState(false);
-    console.log(users)
+
+    // Funktion zum laden der Nutzer
+    async function getUsers() {
+        setError(false);
+        try {
+            const loadedUsers = await getAllUsers();
+            setUsers(loadedUsers);
+        } catch (error) {
+            console.error(error);
+            setError(true);
+        }
+    }
 
     // Benutzer aus dem Backend laden
     useEffect(() => {
-        let active = true;
-
-        getAllUsers()
-            .then((users) => {
-                if (active)
-                    setUsers(users);
-            })
-            .catch((error) => {
-                if (active) {
-                    console.error(error);
-                    setError(true);
-                }
-            });
-
-        return () => {
-            active = false;
-        };
-    }, []);
+        getUsers()
+    },[]);
 
     return (
         /* Main Div in dem alle User als Card angezeit werden */
@@ -50,7 +45,7 @@ function Element() {
             {/* Benutzer anzeigen */}
             <div className="users-grid">
                 {users?.map((user) => (
-                    <UserCard key={user.id} user={user} />
+                    <UserCard followedUser={user} onReload={getUsers}/>
                 ))}
             </div>
         </div>

@@ -1,0 +1,1 @@
+SELECT * FROM follows where user_id = %s AND followed_user_id = %s;

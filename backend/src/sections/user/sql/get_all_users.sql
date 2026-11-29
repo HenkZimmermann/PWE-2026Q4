@@ -1,6 +1,6 @@
 SELECT
     u.user_id AS id,
-    u.username,
+    u.username, u.role_id,
 
     (
         SELECT COUNT(*)

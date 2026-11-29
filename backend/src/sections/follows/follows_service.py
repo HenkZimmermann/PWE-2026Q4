@@ -52,3 +52,16 @@ def get_all_users_user_id_follows(user_id: int):
     except Exception as e:
         print("Fehler beim Abrufen der Follows:", e)
         return False
+
+def get_followed_status(user_id: int, followed_user_id:int):    
+    sql = load_sql_file("sql/get_is_following.sql", __file__)
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute(sql, [user_id, followed_user_id])
+        follows = cursor.fetchone()
+        cursor.close()
+        return follows is not None
+    except Exception as e:
+        print("Fehler beim Abrufen der Follows:", e)
+        return False

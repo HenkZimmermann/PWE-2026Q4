@@ -26,6 +26,9 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "Anbei ist meine .JSX Datei für das bearbeiten zum Anzeigen des Userprofils inkl. Bearbeitungs Dialog. Scheribe dafür eine CSS Datei."
 - "Wie bekomme ich Benutzername, E-Mail, Rolle und User-ID gleichmäßig nebeneinander in eine Card, sodass unter jeder Beschriftung der jeweilige Wert steht? Die Überschrift ‚Mein Profil‘ soll mittig über der Card stehen."
 - "Guck dir mal diese css dateien an, wir haben hier Elemente die nicht zum style der restlichen website passen, verbesser das mal [...]"
+- "Kannst du mir für die Benutzerübersicht eine CSS Datei erstellen, hier die .JSX. Orientiere dich am Design des Dashboards".
+- "Bitte ändere die Farbe der Buttons der User Card und passe das Design mehr an das des Dashboards an"
+- "Kannst du die Rolle der User in der Card noch von Hintegrund abheben?" 
 
 ### Debugging von schweren Fehlern
 
@@ -83,6 +86,14 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "Mein Backend stellt die Daten per API bereit. Das Frontend kann die Route schon korrekt abfragen. Kannst du mir eine JSX Komponente bauen, die die Statistiken übersichtlich anzeigt, sodass ich sie in meiner Profile Page integrieren kann?"
 - "Kannst du die Anzahl an Threads und Kommentaren pro woche noch als Balkendiagramm darstellen?"
 - "Füg mir unter den Statistiken noch ein Link zu dem letzen Thread des Users ein."
+
+### Entwicklung (User Übersicht)
+
+- "Wie regestreiere ich subrouten für jeden Benutzer, um auf dessen Statistik Ansicht zu gelangen?"
+- "Nachdem ich den Pfad auf /stats/1 korrigiert habe, bekomme ich 405 Method Not Allowed. Mein Frontend verwendet fetch(url) und im Backend funktioniert POST /stats/1. Welche Methode sendet fetch hier?"
+- "Beim Löschen und beim Folgen rufe ich danach await onReload() auf. Nach dem Löschen verschwindet die UserCard sofort, aber beim Folgen oder Entfolgen ändert sich das Symbol nicht. Warum verhält sich die Karte trotz desselben Callbacks unterschiedlich?"
+- "Wieso führt die onDelete Funktion keinen API Call aus?"
+
 
 ### Emtwicklung (Tests)
 
