@@ -55,8 +55,15 @@
     font-size: 0.875rem;
 }
 
-.group-membership-button {
+.group-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
     margin-inline-start: auto;
+}
+
+.group-membership-button {
     padding: 0.6rem 1rem;
     border: 1px solid var(--border);
     border-radius: 0.5rem;
@@ -77,10 +84,6 @@
 
 .group-membership-button-secondary:enabled:hover {
     background: var(--elevated-hover);
-}
-
-.group-detail-admin {
-    margin-top: 1rem;
 }
 
 .group-delete-button {

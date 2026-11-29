@@ -79,6 +79,7 @@ function GroupDetailContent({ groupId }) {
     const [feedRequest, setFeedRequest] = useState({limit: feedStep});
     const [showCreateForm, setShowCreateForm] = useState(false);
     const loadedGroupId = group?.id;
+    const isAdmin = user.role === "Admin";
 
     useEffect(() => {
         let active = true;
@@ -181,20 +182,21 @@ function GroupDetailContent({ groupId }) {
                     <h1>{group.name}</h1>
                     {group.description && <p className="group-detail-description">{group.description}</p>}
 
-                    {/* Entweder Austritt oder Eintritt Button Anzeigen */}
-                    {isMember !== null && (
+                    {(isMember !== null || isAdmin) && (
                         <div className="group-detail-membership">
                             {isMember && <span>Du bist Mitglied</span>}
-                            <button
-                                className={isMember ? "group-membership-button group-membership-button-secondary" : "group-membership-button"} type="button"
-                                onClick={isMember ? handleLeave : handleJoin}>
-                                {isMember ? "Austreten" : "Beitreten"}
-                            </button>
-                        </div>
-                    )}
-                    {user.role === "Admin" && (
-                        <div className="group-detail-admin">
-                            <button className="group-delete-button" type="button" onClick={handleDelete}>Gruppe löschen</button>
+                            <div className="group-detail-actions">
+                                {isMember !== null && (
+                                    <button
+                                        className={isMember ? "group-membership-button group-membership-button-secondary" : "group-membership-button"} type="button"
+                                        onClick={isMember ? handleLeave : handleJoin}>
+                                        {isMember ? "Austreten" : "Beitreten"}
+                                    </button>
+                                )}
+                                {isAdmin && (
+                                    <button className="group-delete-button" type="button" onClick={handleDelete}>Gruppe löschen</button>
+                                )}
+                            </div>
                         </div>
                     )}
                 </header>

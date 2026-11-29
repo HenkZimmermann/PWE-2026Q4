@@ -118,6 +118,7 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "Wir haben die User cards überarbeitet, kannst du eine eigene css style aus der vorherigen card für Gruppen machen? Vorher: [...]"
 - "pass diese SQL Statements an, dass im aktuellen Schem die Gruppen und Inhalte richtig gelöscht werden [...]"
 - "Ich brauche hier einen weiteren Button für das Löschen, style den richtig rein [...]"
+- "Kriegen wir die Buttons in eine Reihe?"
 
 ## Details
 
