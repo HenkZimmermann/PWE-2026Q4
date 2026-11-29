@@ -33,7 +33,7 @@ function roleIdToName(role_id){
 }
 
 // Card für den jeweiligen User anlegen
-export default function UserCard({ followedUser , onReload}) {
+export default function UserCard({ followedUser, onReload, onOpen }) {
     const { user } = useUser();
     const [isFollowing, setIsFollowing] = useState(null);
     const followsUserId = followedUser.id
@@ -97,7 +97,7 @@ export default function UserCard({ followedUser , onReload}) {
                 <div className="user-card-info">
                     <h2>
                         {/* Verlinung auf die User Stats */}
-                        <Link to={`/users/${followedUser.id}`}>{followedUser.username}</Link>
+                        <Link to={`/users/${followedUser.id}`} onClick={onOpen}>{followedUser.username}</Link>
                     </h2>
 
                 </div>
