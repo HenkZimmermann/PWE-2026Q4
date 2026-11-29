@@ -1,25 +1,35 @@
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
+from src.security.jwtProvider import get_current_user
 from src.sections.groups.groups_model import *
 from src.sections.groups.groups_service import *
 router = APIRouter()
 
 @router.post("/groups/create")
-def create_group_route(request: GroupModel):
+def create_group_route(request: CreateGroupModel, current_user: dict = Depends(get_current_user)):
+    request.group_name = request.group_name.strip()
+    request.category = request.category.strip()
+
     try:
-        group = create_group(request)
+        group = create_group(request, current_user["user_id"])
+        if not group:
+            raise ValueError("Group could not be created")
         return group
     except Exception as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
     
 @router.delete("/groups/{group_id}")
-def delete_group_route(group_id: int):
+def delete_group_route(group_id: int, current_user: dict = Depends(get_current_user)):
+    if current_user["role"] != 1: # 1 = Admin
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Only admins can delete groups")
+
     try:
         result = delete_group_by_id(group_id)
-        if not result:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Group not found")
-        return {"message": "Group deleted successfully"}
-    except Exception as e:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+    except Exception:
+        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Group could not be deleted")
+
+    if result is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Group not found")
+    return {"message": "Group deleted successfully"}
     
 @router.put("/groups/{group_id}")
 def edit_group_route(group_id: int, request: GroupModel):
@@ -55,6 +65,16 @@ def get_all_groups_route():
     except Exception as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
     
+@router.get("/groups/overview")
+def get_groups_overview_route():
+    try:
+        groups = get_groups_overview()
+        if groups is False:
+            raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Group overview could not be loaded")
+        return groups
+    except Exception as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+
 @router.get("/groups/id/{group_id}")
 def get_group_by_id_route(group_id: int):
     try:
@@ -74,4 +94,3 @@ def get_group_by_name_route(group_name: str):
         return group
     except Exception as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
-    

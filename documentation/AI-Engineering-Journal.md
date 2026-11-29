@@ -25,6 +25,10 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "Erstelle mir für meine User Statistiken noch ein passendes CSS zum designen."
 - "Anbei ist meine .JSX Datei für das bearbeiten zum Anzeigen des Userprofils inkl. Bearbeitungs Dialog. Scheribe dafür eine CSS Datei."
 - "Wie bekomme ich Benutzername, E-Mail, Rolle und User-ID gleichmäßig nebeneinander in eine Card, sodass unter jeder Beschriftung der jeweilige Wert steht? Die Überschrift ‚Mein Profil‘ soll mittig über der Card stehen."
+- "Guck dir mal diese css dateien an, wir haben hier Elemente die nicht zum style der restlichen website passen, verbesser das mal [...]"
+- "Kannst du mir für die Benutzerübersicht eine CSS Datei erstellen, hier die .JSX. Orientiere dich am Design des Dashboards".
+- "Bitte ändere die Farbe der Buttons der User Card und passe das Design mehr an das des Dashboards an"
+- "Kannst du die Rolle der User in der Card noch von Hintegrund abheben?" 
 
 ### Debugging von schweren Fehlern
 
@@ -43,12 +47,22 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "Gib mir eine grobe SQL Abfrage um Thread Titel via String zu durchsuchen"
 - "Wie kann ich mit react markdown render ohne viel Aufwand"
 - "Schreib dieses seed script neu mit mehr daten und markdown Inhalten [...]"
+- "Gib mir Ideen für Vote Buttons wie bei Reddit. Gibts dafür ASCII Zeichen? Oder bessere Alternativen"
+- "Gib mir für diese Routen passende SQL statements [...]"
+- "Nimm diese SQL statements der thread votes [...] und pass die an für Kommentare"
+- "Löschroute wirft immer Fehler, findest du was [...] [...]"
+- "Wieso löscht das hier den thread nicht [...]"
+- "Wie baue ich die Comment lösch route auf, damit wir den quasi nur als gelöscht markieren, scripts: [...]"
+- "Generier für das neue Voting system Testfälle für Unittests mit nonkeypatch und FastAPI Tesclient"
 
 ### Entwicklung (Suche)
 
 - "Gib mir eine grobe SQL Abfrage um Thread Titel via String zu durchsuchen"
 - "Wie könnte ich so simpel wie möglich Suchergebnisse in Text finden und markieren"
 - "Skizzier mir den besten und schnellsten Weg, um in React Markdown Formatierung aus Text zu entfernen"
+- "So baue ich grade die Thread cards auf, was wäre hier der beste Weg um einen Autor link einzubetten ohne die card zu zerschießen [...]"
+- "So sehen Schem und abfragen für Thread suche aus, übertrag das mal auf User [...]"
+- "Wie kann ich in dieser JSX Datei am besten verschiedene Suchtypen unterscheiden (zb threads ODER User) [...]"
 
 ### Entwicklung (Login / Registrierung)
 
@@ -76,12 +90,38 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "Kannst du die Anzahl an Threads und Kommentaren pro woche noch als Balkendiagramm darstellen?"
 - "Füg mir unter den Statistiken noch ein Link zu dem letzen Thread des Users ein."
 
+### Entwicklung (User Übersicht)
+
+- "Wie regestreiere ich subrouten für jeden Benutzer, um auf dessen Statistik Ansicht zu gelangen?"
+- "Nachdem ich den Pfad auf /stats/1 korrigiert habe, bekomme ich 405 Method Not Allowed. Mein Frontend verwendet fetch(url) und im Backend funktioniert POST /stats/1. Welche Methode sendet fetch hier?"
+- "Beim Löschen und beim Folgen rufe ich danach await onReload() auf. Nach dem Löschen verschwindet die UserCard sofort, aber beim Folgen oder Entfolgen ändert sich das Symbol nicht. Warum verhält sich die Karte trotz desselben Callbacks unterschiedlich?"
+- "Wieso führt die onDelete Funktion keinen API Call aus?"
+
+
 ### Emtwicklung (Tests)
 
 - "Welche Möglichkeiten für Tests würden in unser Projekt passen?"
 - "Gib mir ein paar Idee für erste Tests"
 - "Übersetz dieses bash script [...] in ein .bat Script"
 - "Gib mir Unit Tests für unsere jwtProvider implementierung"
+- "Halte dich an das Schema der folgenden Tests, und generier Testfälle für das bearbeiten von threads und kommentaren [...]"
+- "Mach das gleiche auch für das Löschen"
+
+### Emtwicklung (Gruppen)
+
+- "Entwickel eine SQL Abfrage um die existierenden gruppen aus diesem Schema abzufragen [...]"
+- "Übertrag die styles der user Cards als neue Gruppen Card [...]"
+- "Für dieses Schema eine Abfrage, ob ein User Teil einer Gruppe ist und eins fürs Beitreten zur Gruppe [...]"
+- "Hier einmal Styles für den Button ausgeben [...]"
+- "Mach den SQL code so, dass der beitritt nur passiert wenn es ihn noch nicht gibt [...]"
+- "Das Gleiche jetzt auchz nochmal analog für den Austritt"
+- "Ich hab den Aufbau der Detail Seite überarbeitet, prüf das mal und mach schönes CSS dafür: [...]"
+- "Was bräuchte ich alles, damit wir jetzt noch gruppen erstellen können? Ohne zu viel neu zu bauen"
+- "Kannst du das in ein Statement zusammenfassen, dass die Gruppe erstellt und der user beitritt?"
+- "Wir haben die User cards überarbeitet, kannst du eine eigene css style aus der vorherigen card für Gruppen machen? Vorher: [...]"
+- "pass diese SQL Statements an, dass im aktuellen Schem die Gruppen und Inhalte richtig gelöscht werden [...]"
+- "Ich brauche hier einen weiteren Button für das Löschen, style den richtig rein [...]"
+- "Kriegen wir die Buttons in eine Reihe?"
 
 ## Details
 

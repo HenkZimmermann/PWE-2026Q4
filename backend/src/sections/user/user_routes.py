@@ -49,7 +49,7 @@ def create_user_route(request: CreateRequest):
     except Exception as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
     
-@router.get("/user/all")
+@router.get("/users/all")
 def get_all_users_route():
     try:
         users = get_all_users()
@@ -59,6 +59,22 @@ def get_all_users_route():
     except Exception as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
     
+@router.get("/users/search")
+def search_users_route(search_term: str, limit: int):
+    term = search_term.strip()
+    if not term:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Search term is required")
+
+    results = search_users(term, limit)
+    if results is False:
+        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Search could not be completed")
+
+    return {
+        "users": results["users"],
+        "totalCount": results["totalCount"],
+        "hasMore": results["totalCount"] > limit,
+    }
+
 @router.delete("/users/{user_id}")
 def delete_user_route(user_id: int):
     try:

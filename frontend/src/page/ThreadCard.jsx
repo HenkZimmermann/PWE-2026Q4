@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import MarkdownContent from "./MarkdownContent";
+import VoteControls from "./VoteControls";
 import "./ThreadCard.css";
 
 const blockContainers = new Set(["root", "blockquote", "list", "listItem"]);
@@ -29,7 +30,7 @@ function highlightMatches(text, pattern) {
     ));
 }
 
-export default function ThreadCard({thread, preview = false, searchTerm = "", onOpen}) {
+export default function ThreadCard({thread, preview = false, searchTerm = "", onOpen, onEdit, onDelete}) {
     // Sonderzeichen als normalen Text suchen, nicht als Regex interpretieren
     const escapedTerm = searchTerm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const pattern = escapedTerm ? new RegExp("(" + escapedTerm + ")", "iu") : null;
@@ -62,7 +63,7 @@ export default function ThreadCard({thread, preview = false, searchTerm = "", on
             {/* Gruppe, Author und Datum */}
             <header className="thread-card-meta">
                 <strong>{thread.groupName}</strong>
-                <span>von {thread.authorName}</span>
+                <span>von <Link to={`/users/${thread.authorId}`} onClick={onOpen}>{thread.authorName}</Link></span>
                 {thread.publishedAt && (
                     <time dateTime={thread.publishedAt}>{thread.publishedAt.slice(0, 10)}</time>
                 )}
@@ -80,9 +81,17 @@ export default function ThreadCard({thread, preview = false, searchTerm = "", on
                 <MarkdownContent>{thread.content}</MarkdownContent>
             )}
 
-            {/* Statistik wie Anzahl Kommentare und mehr später */}
             <footer className="thread-card-stats">
+                <VoteControls key={thread.id} path={`/threads/${thread.id}/vote`} label="Beitrag bewerten" />
                 <span>{thread.commentCount} Kommentare</span>
+
+                {/* Aktionen */}
+                {(onEdit || onDelete) && (
+                    <div className="thread-card-actions">
+                        {onEdit && <button type="button" onClick={onEdit}>Bearbeiten</button>}
+                        {onDelete && <button type="button" onClick={onDelete}>Löschen</button>}
+                    </div>
+                )}
             </footer>
         </article>
     );

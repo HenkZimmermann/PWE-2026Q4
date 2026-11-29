@@ -22,7 +22,7 @@ export default function CreateThreadDialog({groups, onCreate, onClose}) {
                 groupId: Number(formData.get("groupId")),
             });
             dialogRef.current?.close();
-        } catch {
+        } catch (error) {
             console.error(error);
         }
     }

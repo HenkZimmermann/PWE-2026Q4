@@ -26,7 +26,6 @@ CREATE TABLE IF NOT EXISTS Threads (
     thread_id SERIAL PRIMARY KEY,
     message TEXT NOT NULL,
     user_id INT NOT NULL REFERENCES Users(user_id),
-    votes INT DEFAULT 0,
     group_id INT NOT NULL REFERENCES Groups(group_id),
     title VARCHAR(255) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -38,17 +37,25 @@ CREATE TABLE IF NOT EXISTS Comments (
     thread_id INT NOT NULL REFERENCES Threads(thread_id) ON DELETE CASCADE,
     parent_comment_id INT REFERENCES Comments(comment_id) ON DELETE CASCADE,
     message TEXT NOT NULL,
-    votes INT DEFAULT 0,
     user_id INT NOT NULL REFERENCES Users(user_id),
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    deleted_at TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS votes (
     user_id INT NOT NULL REFERENCES Users(user_id),
     thread_id INT REFERENCES Threads(thread_id) ON DELETE CASCADE,
+    direction SMALLINT NOT NULL DEFAULT 1 CHECK (direction IN (-1, 1)),
     PRIMARY KEY (user_id, thread_id),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 
+CREATE TABLE IF NOT EXISTS comment_votes (
+    user_id INT NOT NULL REFERENCES Users(user_id),
+    comment_id INT NOT NULL REFERENCES Comments(comment_id) ON DELETE CASCADE,
+    direction SMALLINT NOT NULL CHECK (direction IN (-1, 1)),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, comment_id)
 );
 
 CREATE TABLE IF NOT EXISTS member_of (
@@ -62,5 +69,4 @@ CREATE TABLE IF NOT EXISTS follows (
     user_id INT NOT NULL REFERENCES Users(user_id),
     followed_user_id INT NOT NULL REFERENCES Users(user_id),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-
 );

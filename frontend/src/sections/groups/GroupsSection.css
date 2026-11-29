@@ -1,0 +1,123 @@
+.groups-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+}
+
+.groups-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 53px;
+}
+
+.group-detail {
+    max-width: 44rem;
+    margin-inline: auto;
+}
+
+.group-detail-header {
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 1rem;
+    background: var(--surface);
+    overflow-wrap: anywhere;
+}
+
+.group-detail-category {
+    margin: 0 0 0.35rem;
+    color: var(--accent-light);
+    font-size: 0.875rem;
+}
+
+.group-detail-header h1 {
+    margin: 0;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.group-detail-description {
+    margin: 0.65rem 0 0;
+    color: var(--text-soft);
+    line-height: 1.5;
+}
+
+.group-detail-membership {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-soft);
+    font-size: 0.875rem;
+}
+
+.group-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-inline-start: auto;
+}
+
+.group-membership-button {
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--accent);
+    color: var(--background);
+    font: inherit;
+    cursor: pointer;
+}
+
+.group-membership-button:enabled:hover {
+    background: var(--accent-light);
+}
+
+.group-membership-button-secondary {
+    background: var(--elevated);
+    color: var(--text);
+}
+
+.group-membership-button-secondary:enabled:hover {
+    background: var(--elevated-hover);
+}
+
+.group-delete-button {
+    padding: 0.6rem 1rem;
+    border: 1px solid #b91c1c;
+    border-radius: 0.5rem;
+    background: #b91c1c;
+    color: #fff;
+    font: inherit;
+}
+
+.group-delete-button:enabled:hover {
+    border-color: #991b1b;
+    background: #991b1b;
+}
+
+.group-detail-empty-feed {
+    margin-block: 1.25rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    color: var(--text-soft);
+}
+
+.group-detail-load-more {
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--elevated);
+    color: var(--text);
+    font: inherit;
+}
+
+.group-detail-load-more:enabled:hover {
+    background: var(--elevated-hover);
+}

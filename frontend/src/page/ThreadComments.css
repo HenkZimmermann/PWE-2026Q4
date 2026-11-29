@@ -51,8 +51,60 @@
     font-size: 0.875rem;
 }
 
+.thread-comment header a {
+    color: inherit;
+    text-decoration-color: var(--accent-dark);
+}
+
+.thread-comment header a:hover {
+    color: var(--accent-light);
+}
+
 .thread-comment time {
     color: var(--text-soft);
+}
+
+.thread-comment footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block-start: 0.75rem;
+}
+
+.thread-comment-edit-form {
+    margin-block-start: 0.5rem;
+}
+
+.thread-comment-edit-actions,
+.thread-comment-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.thread-comment-actions {
+    margin-inline-start: auto;
+}
+
+.thread-comment-actions button {
+    padding: 0.4rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--elevated);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.thread-comment-actions button:hover,
+.thread-comment-edit-actions button[type="button"]:hover {
+    background: var(--elevated-hover);
+}
+
+.thread-comment-edit-actions button[type="button"] {
+    background: var(--elevated);
+    color: var(--text);
 }
 
 .thread-comment .markdown-content {

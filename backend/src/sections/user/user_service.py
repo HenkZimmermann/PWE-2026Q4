@@ -1,3 +1,4 @@
+from psycopg2.extras import RealDictCursor
 from src.sections.user.user_model import *
 from src.utils import get_db_connection, load_sql_file
 from passlib.context import CryptContext
@@ -75,9 +76,35 @@ def get_all_users():
         cursor = conn.cursor()
         cursor.execute(sql)
         users = cursor.fetchall()
+        #notwendig um auf die einzelnen Elemente, bpw. email zugreifen zu können
+        column_names = [column[0] for column in cursor.description]
+        users = [dict(zip(column_names, user)) for user in users]
         return users
     except Exception as e:
         print("Fehler beim Laden der User: ", e)
+        return False
+
+def search_users(term, limit):
+    sql = load_sql_file("sql/search_users.sql", __file__)
+    count_sql = load_sql_file("sql/count_search_users.sql", __file__)
+
+    # SQL Escapen!!!
+    term = term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    params = {"pattern": f"%{term}%", "limit": limit}
+
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor(cursor_factory=RealDictCursor)
+        cursor.execute(sql, params)
+        users = cursor.fetchall()
+
+        cursor.execute(count_sql, params)
+        total_count = cursor.fetchone()["totalCount"]
+
+        cursor.close()
+        return {"users": users, "totalCount": total_count}
+    except Exception as e:
+        print("Fehler beim Suchen der Benutzer: ", e)
         return False
     
 def get_user_by_email(email: str):

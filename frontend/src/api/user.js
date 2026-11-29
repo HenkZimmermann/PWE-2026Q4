@@ -30,3 +30,23 @@ export async function deleteUser(userId) {
     }
     return response.json();
 }
+
+export async function getAllUsers(){
+    const response = await fetch(apiBaseUrl+"/users/all")
+    if (response.status === 404)
+        throw new Error("Benutzer konnten nicht geladen werden");
+    
+    if (!response.ok)
+        throw new Error("Fehler beim laden der Benutzer." + response.status);
+    const data =response.json()
+    return data;
+}
+
+export async function searchUsers(term, limit) {
+    const params = new URLSearchParams({search_term: term, limit});
+    const response = await fetch(apiBaseUrl + "/users/search?" + params);
+    if (!response.ok)
+        throw new Error("Benutzersuche konnte nicht geladen werden.");
+
+    return response.json();
+}
