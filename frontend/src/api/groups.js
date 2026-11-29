@@ -44,3 +44,15 @@ export async function getGroupMembershipStatus(groupId) {
 
     return response.json();
 }
+
+export async function joinGroup(groupId) {
+    const token = localStorage.getItem("accessToken");
+    const params = new URLSearchParams({group_id: groupId});
+    const response = await fetch(apiBaseUrl + "/member_of/create?" + params, {
+        method: "POST",
+        headers: {Authorization: `Bearer ${token}`},
+    });
+
+    if (!response.ok)
+        throw new Error("Der Gruppe konnte nicht beigetreten werden.");
+}

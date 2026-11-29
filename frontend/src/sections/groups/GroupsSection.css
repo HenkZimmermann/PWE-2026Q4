@@ -11,3 +11,21 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 53px;
 }
+
+.group-join-button {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--accent);
+    color: var(--background);
+    font: inherit;
+    cursor: pointer;
+}
+
+.group-join-button:enabled:hover {
+    background: var(--accent-light);
+}
+
+.group-join-button:disabled {
+    opacity: 0.6;
+}

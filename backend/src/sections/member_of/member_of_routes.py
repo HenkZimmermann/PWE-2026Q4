@@ -15,9 +15,9 @@ def get_group_membership_status_route(group_id: int, current_user: dict = Depend
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
 
 @router.post("/member_of/create")
-def create_group_membership_route(user_id: int, group_id: int):
+def create_group_membership_route(group_id: int, current_user: dict = Depends(get_current_user)):
     try:
-        member = create_group_membership(user_id, group_id)
+        member = create_group_membership(current_user["user_id"], group_id)
         if not member:
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Group membership could not be created")
         return member

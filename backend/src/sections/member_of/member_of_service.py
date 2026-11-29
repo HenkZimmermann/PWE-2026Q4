@@ -15,10 +15,10 @@ def get_group_membership_status(user_id: int, group_id: int):
 
 def create_group_membership(user_id: int, group_id: int):
     sql = load_sql_file("sql/create_group_membership.sql", __file__)
+    conn = get_db_connection()
     try:
-        conn = get_db_connection()
         cursor = conn.cursor()
-        cursor.execute(sql, [user_id, group_id])
+        cursor.execute(sql, {"user_id": user_id, "group_id": group_id})
         created_member = cursor.fetchone()
         conn.commit()
         cursor.close()

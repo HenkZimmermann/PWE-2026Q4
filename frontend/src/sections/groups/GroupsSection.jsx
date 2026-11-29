@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { getGroupById, getGroupMembershipStatus, getGroupsOverview } from "../../api/groups";
+import { getGroupById, getGroupMembershipStatus, getGroupsOverview, joinGroup } from "../../api/groups";
 import GroupCard from "../../page/GroupCard";
 import "./GroupsSection.css";
 
@@ -43,13 +43,15 @@ function Element() {
 // Detail Ansicht Subroute
 function GroupDetail() {
     const { groupId } = useParams();
+    return <GroupDetailContent key={groupId} groupId={groupId} />;
+}
+
+function GroupDetailContent({ groupId }) {
     const [group, setGroup] = useState();
-    const [isMember, setIsMember] = useState(false);
+    const [isMember, setIsMember] = useState(null);
 
     useEffect(() => {
         let active = true;
-        setGroup(undefined);
-        setIsMember(false);
 
         // Gruppe Abfragen
         getGroupById(groupId)
@@ -77,6 +79,16 @@ function GroupDetail() {
         };
     }, [groupId]);
 
+    // Beitritt
+    async function handleJoin() {
+        try {
+            await joinGroup(groupId);
+            setIsMember(true);
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
     return (
         <div className="groups-section">
             {group && (
@@ -85,6 +97,11 @@ function GroupDetail() {
                     <p>{group.category}</p>
                     {group.description && <p>{group.description}</p>}
                     {isMember && <p>Du bist Mitglied</p>}
+                    {isMember === false && (
+                        <button className="group-join-button" type="button" onClick={handleJoin}>
+                            Beitreten
+                        </button>
+                    )}
                 </div>
             )}
         </div>
