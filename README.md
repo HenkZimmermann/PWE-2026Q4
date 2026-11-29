@@ -9,40 +9,59 @@ interaktiven Austausch von unterschiedlichsten Themen und Personen.
 
 ![Screenshot](/screenshot.jpg?raw=true "Screenshot")
 
-#### Technologien
-
-- ```React```
-- ```Vite```
-- ```FastAPI```
-- ```PostgreSQL```
-- ```Docker```
-
 ## Starten
 
-#### Ports
-```
-➜  Frontend:    5173
-➜  Backend/API: 8000
-➜  Datenbank:   5432
-```
+| Betriebssystem | Installation |
+| --- | --- |
+| Linux | Docker Engine mit Docker CLI, Buildx und Docker Compose Plugin. [Installationsanleitung](https://docs.docker.com/engine/install/) |
+| Windows | Docker Desktop mit WSL 2 und aktivierten Linux-Containern. Docker Compose ist enthalten. [Installationsanleitung](https://docs.docker.com/desktop/setup/install/windows-install/) |
 
-#### Startvorgang
+Docker muss vor dem Start laufen. Python, Node.js und PostgreSQL werden in den Containern bereitgestellt.
+Vor dem ersten Start die Datei `backend/.env` nach dem Muster von [`backend/.env.example`](backend/.env.example) anlegen und `POSTGRES_PASSWORD` setzen.
+
+### Start und Stopp
+
 ```bash
+# VORSICHT Die Startskripte löschen bei jedem Aufruf das
+# PostgreSQL-Volume. Alle darin gespeicherten Daten gehen verloren.
+# Anschließend wird die Datenbank mit Beispieldaten neu angelegt.
+
 # Linux
 cd docker
 bash start.sh
 
-
 # Windows
-
-# Docker Desktop starten!
 cd docker
 cmd /c start.bat
-# !WICHTIG! Docker Desktop muss im Hintergrund laufen, da die Docker Ressourcen sonst nicht gefunden werden!
 ```
 
-#### Tests
-Für das Ausführen der Tests müssen auf dem System ```Python Virtual Enviroments``` verfügbar sein.
+### Dienste
+
+Die aufgeführten Ports müssen vor dem Start frei sein.
+
+| Dienst | Port | Adresse |
+| --- | --- | --- |
+| Frontend | `5173` | [http://localhost:5173](http://localhost:5173) |
+| Backend (API-Dokumentation) | `8000` | [http://localhost:8000/docs](http://localhost:8000/docs) |
+| PostgreSQL | `5432` | `localhost:5432` |
+
+### Anmeldedaten
+
+| Rolle | E-Mail-Adresse | Passwort |
+| --- | --- | --- |
+| Administrator | `admin@example.com` | `1234` |
+| Moderator | `anna@example.com` | `1234` |
+| Benutzer | `max@example.com` | `1234` |
+| Benutzer | `lisa@example.com` | `1234` |
+| Benutzer | `tom@example.com` | `1234` |
+| Benutzer | `sarah@example.com` | `1234` |
+| Benutzer | `ben@example.com` | `1234` |
+| Benutzer | `mia@example.com` | `1234` |
+
+### Backend-Tests
+
+Für die lokalen Tests wird Python 3.12 mit `venv` empfohlen. Unter Ubuntu und Debian ist gegebenenfalls das Paket `python3-venv` erforderlich. Unter Windows muss `python` in PowerShell verfügbar sein.
+Die Befehle im Hauptverzeichnis des Projekts ausführen. Die Testskripte richten `backend/.venv` ein und führen `pytest` aus.
 
 ```bash
 # Linux
@@ -54,54 +73,9 @@ cd docker
 cmd /c test.bat
 ```
 
-## Features
+## Dokumentation
 
-#### Sections
 
-- Search
-- Dashboard
-- Groups
-- Explore Page
-- Categories
-- Direct Messages
-- Profile Page
-
-## Sonstiges
-
-#### Loign Credentials
-
-- PW: 1234
-
-- Accounts:
-  admin@example.com
-  max@example.com
-  lisa@example.com
-  tom@example.com
-  anna@example.com
-  sarah@example.com
-  ben@example.com
-  mia@example.com
-
-#### Geplante Funktionen / Anforderungen
-
-- **Grundidee**: Frage-Antwort Web-Forum
-- Frontend für User mit Login
-- Erstellen und kommentieren von Beiträgen
-- Durchsuchen bestehender Beiträge via Text und Schlagwörter
-- Profilansicht mit Profilbild, Userinfos und Beitragsübersicht
-- Erstellen von Gruppen / Communities mit untergeordneten Beiträgen
-- Logik für Registrierung neuer User
-- Admin- und Moderationsansicht, User- und Beitragsverwaltung
-- Backend, welches über Frontend erreichbar ist
-- Zugangs- und Rechteprüfung auf Backendebene (bsp. verhindern von Datenmanipulation durch User)
-- Datenbank, die nur für das Backend erreichbar ist
-- Datenbank zur Speicherung und Verwaltung von Userdaten, Beiträgen, etc.
-
-#### Bedeutung Rollen IDs
-
-- 1 Administrator
-- 2 Moderator
-- 3 User 
 
 #### Autoren
 
