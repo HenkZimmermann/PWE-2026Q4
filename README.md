@@ -74,10 +74,41 @@ cmd /c test.bat
 ```
 
 ## Dokumentation
+TODO Einleitung
 
+### Projektstruktur
+> Wichtige PRs:
+> [#1](https://github.com/HenkZimmermann/PWE-2026Q4/pull/1)
+> [#3](https://github.com/HenkZimmermann/PWE-2026Q4/pull/3)
+> [#4](https://github.com/HenkZimmermann/PWE-2026Q4/pull/4)
+> [#6](https://github.com/HenkZimmermann/PWE-2026Q4/pull/6)
+> [#7](https://github.com/HenkZimmermann/PWE-2026Q4/pull/7)
+> [#11](https://github.com/HenkZimmermann/PWE-2026Q4/pull/11)
 
+Das Projekt ist als Web-App unterteilt in zwei Hauptbereiche: Das Frontend und das Backend. Diese beiden
+Komponenten interagieren mithilfe einer REST-API.
 
-#### Autoren
+#### Frontend
+Das Frontend nutzt React und wird mit Vite gebaut. Der Quellcode für das Frontend ist in ```frontend/src/``` zu finden.
+In ```frontend/public/``` finden sich öffentlich zugängliche Ressourcen der App, wie beispielsweise die Bilddatei für das Icon.
 
+Der Quellcode unterteilt sich in folgende Hauptbereiche:
+| Verzeichnis | Inhalt |
+| --- | --- |
+| [`frontend/src/sections/`](frontend/src/sections/) | Ansichten des Forums aus der Sidebar / Module |
+| [`frontend/src/page/`](frontend/src/page/) | Wiederverwendbare Komponenten, z.B.: Thread Ansichten |
+| [`frontend/src/api/`](frontend/src/api/) | Funktionen für REST-Anfragen an das Backend |
+
+#### Backend
+Das Backend stellt die API mit FastAPI bereit und führt die SQL-Abfragen gegen PostgreSQL aus.
+Der Quellcode unterteilt sich in folgende Hauptbereiche:
+| Verzeichnis | Inhalt |
+| --- | --- |
+| [`backend/src/sections/`](backend/src/sections/) | API-Routen, Logik und SQL-Abfragen, gegliedert nach Funktion analog zum Frontend |
+| [`backend/src/database_operations/`](backend/src/database_operations/) | Skripte zum Anlegen, Befüllen und Löschen des Datenbankschemas |
+| [`backend/tests/`](backend/tests/) | Automatisierte Backend-Tests |
+| [`docker/`](docker/) | Compose-Konfigurationen sowie Start- und Testskripte |
+
+## Autoren
 - [Henk Zimmermann](https://github.com/HenkZimmermann)
 - [Tim Holtkötter](https://github.com/TymHolt)
