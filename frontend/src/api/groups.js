@@ -33,6 +33,22 @@ export async function getGroupById(groupId) {
     return { id, name, category, description };
 }
 
+// Im Backend wird hier der aktuelle user automatisch als Mitglied hinzugefügt
+export async function createGroup({name, category, description}) {
+    const token = localStorage.getItem("accessToken");
+    const response = await fetch(apiBaseUrl + "/groups/create", {
+        method: "POST",
+        headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({group_name: name, category, description}),
+    });
+
+    if (!response.ok)
+        throw new Error("Die Gruppe konnte nicht erstellt werden.");
+}
+
 export async function getGroupMembershipStatus(groupId) {
     const token = localStorage.getItem("accessToken");
     const response = await fetch(apiBaseUrl + "/member_of/status/" + encodeURIComponent(groupId), {

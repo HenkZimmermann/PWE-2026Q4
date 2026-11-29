@@ -1,12 +1,18 @@
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
+from src.security.jwtProvider import get_current_user
 from src.sections.groups.groups_model import *
 from src.sections.groups.groups_service import *
 router = APIRouter()
 
 @router.post("/groups/create")
-def create_group_route(request: GroupModel):
+def create_group_route(request: CreateGroupModel, current_user: dict = Depends(get_current_user)):
+    request.group_name = request.group_name.strip()
+    request.category = request.category.strip()
+
     try:
-        group = create_group(request)
+        group = create_group(request, current_user["user_id"])
+        if not group:
+            raise ValueError("Group could not be created")
         return group
     except Exception as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))

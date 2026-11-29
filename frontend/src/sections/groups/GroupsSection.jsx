@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { getGroupById, getGroupMembershipStatus, getGroupsOverview, joinGroup, leaveGroup } from "../../api/groups";
+import { createGroup, getGroupById, getGroupMembershipStatus, getGroupsOverview, joinGroup, leaveGroup } from "../../api/groups";
 import { createThread, getThreadFeed } from "../../api/threads";
 import { useUser } from "../../context/UserProvider";
+import CreateGroupDialog from "../../page/CreateGroupDialog";
 import CreateThreadDialog from "../../page/CreateThreadDialog";
 import FloatingActionButton from "../../page/FloatingActionButton";
 import GroupCard from "../../page/GroupCard";
@@ -15,6 +16,8 @@ const feedStep = 10;
 // Haupt ansicht / Card Übersicht
 function Element() {
     const [groups, setGroups] = useState(null);
+    const [groupsRequest, setGroupsRequest] = useState(0);
+    const [showCreateForm, setShowCreateForm] = useState(false);
 
     useEffect(() => {
         let active = true;
@@ -29,7 +32,13 @@ function Element() {
         return () => {
             active = false;
         };
-    }, []);
+    }, [groupsRequest]);
+
+    // Neue Gruppe anlegen
+    async function handleCreate(group) {
+        await createGroup(group);
+        setGroupsRequest((request) => request + 1);
+    }
 
     return (
         <div className="groups-section">
@@ -44,6 +53,12 @@ function Element() {
                     <GroupCard key={group.id} group={group} />
                 ))}
             </div>
+
+            {/* Neue Gruppe Dialog und Button */}
+            {showCreateForm && (
+                <CreateGroupDialog onCreate={handleCreate} onClose={() => setShowCreateForm(false)} />
+            )}
+            <FloatingActionButton onClick={() => setShowCreateForm(true)} content="+" />
         </div>
     );
 }
