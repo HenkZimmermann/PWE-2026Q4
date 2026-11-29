@@ -1,17 +1,18 @@
+from psycopg2.extras import RealDictCursor
 from src.sections.groups.groups_model import *
 from src.utils import get_db_connection, load_sql_file
 
-def create_group(request: GroupModel):
+def create_group(request: CreateGroupModel, user_id: int):
     sql = load_sql_file("sql/create_group.sql", __file__)
     try:
         conn = get_db_connection()
         cursor = conn.cursor()
+        # hier im Statement wird der user automatisch als Mitglied hinzugefügt!
         cursor.execute(sql, [
-            request.group_name, 
-            request.category, 
-            request.members, 
-            request.system_created,
+            request.group_name,
+            request.category,
             request.description,
+            user_id
         ])
         created_group = cursor.fetchone()
         conn.commit()
@@ -93,6 +94,19 @@ def get_all_groups():
         print("Fehler beim Abrufen der Gruppen: ", e)
         return False
     
+def get_groups_overview():
+    sql = load_sql_file("sql/get_groups_overview.sql", __file__)
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor(cursor_factory=RealDictCursor)
+        cursor.execute(sql)
+        groups = cursor.fetchall()
+        cursor.close()
+        return groups
+    except Exception as e:
+        print("Fehler beim Abrufen der Gruppenübersicht: ", e)
+        return False
+
 def get_group_by_id(group_id: int):
     sql = load_sql_file("sql/get_group_by_id.sql", __file__)
     try:

@@ -104,6 +104,18 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "Halte dich an das Schema der folgenden Tests, und generier Testfälle für das bearbeiten von threads und kommentaren [...]"
 - "Mach das gleiche auch für das Löschen"
 
+### Emtwicklung (Gruppen)
+
+- "Entwickel eine SQL Abfrage um die existierenden gruppen aus diesem Schema abzufragen [...]"
+- "Übertrag die styles der user Cards als neue Gruppen Card [...]"
+- "Für dieses Schema eine Abfrage, ob ein User Teil einer Gruppe ist und eins fürs Beitreten zur Gruppe [...]"
+- "Hier einmal Styles für den Button ausgeben [...]"
+- "Mach den SQL code so, dass der beitritt nur passiert wenn es ihn noch nicht gibt [...]"
+- "Das Gleiche jetzt auchz nochmal analog für den Austritt"
+- "Ich hab den Aufbau der Detail Seite überarbeitet, prüf das mal und mach schönes CSS dafür: [...]"
+- "Was bräuchte ich alles, damit wir jetzt noch gruppen erstellen können? Ohne zu viel neu zu bauen"
+- "Kannst du das in ein Statement zusammenfassen, dass die Gruppe erstellt und der user beitritt?"
+
 ## Details
 
 Hier werden ein paar Beispiele vom KI-Einsatz näher erklärt.
