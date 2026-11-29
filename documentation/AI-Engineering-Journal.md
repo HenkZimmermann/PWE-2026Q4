@@ -93,6 +93,11 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "Halte dich an das Schema der folgenden Tests, und generier Testfälle für das bearbeiten von threads und kommentaren [...]"
 - "Mach das gleiche auch für das Löschen"
 
+### Emtwicklung (Gruppen)
+
+- "Entwickel eine SQL Abfrage um die existierenden gruppen aus diesem Schema abzufragen [...]"
+
+
 ## Details
 
 Hier werden ein paar Beispiele vom KI-Einsatz näher erklärt.

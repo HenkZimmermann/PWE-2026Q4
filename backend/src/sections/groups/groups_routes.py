@@ -55,6 +55,16 @@ def get_all_groups_route():
     except Exception as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
     
+@router.get("/groups/overview")
+def get_groups_overview_route():
+    try:
+        groups = get_groups_overview()
+        if groups is False:
+            raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Group overview could not be loaded")
+        return groups
+    except Exception as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+
 @router.get("/groups/id/{group_id}")
 def get_group_by_id_route(group_id: int):
     try:
@@ -74,4 +84,3 @@ def get_group_by_name_route(group_name: str):
         return group
     except Exception as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
-    
