@@ -9,7 +9,7 @@ interaktiven Austausch von unterschiedlichsten Themen und Personen.
 
 ![Screenshot](/screenshot.jpg?raw=true "Screenshot")
 
-## Starten
+## Dokumentation
 
 | Betriebssystem | Installation |
 | --- | --- |
@@ -18,8 +18,6 @@ interaktiven Austausch von unterschiedlichsten Themen und Personen.
 
 Docker muss vor dem Start laufen. Python, Node.js und PostgreSQL werden in den Containern bereitgestellt.
 Vor dem ersten Start die Datei `backend/.env` nach dem Muster von [`backend/.env.example`](backend/.env.example) anlegen und `POSTGRES_PASSWORD` setzen.
-
-### Start und Stopp
 
 ```bash
 # VORSICHT Die Startskripte löschen bei jedem Aufruf das
@@ -35,17 +33,11 @@ cd docker
 cmd /c start.bat
 ```
 
-### Dienste
-
-Die aufgeführten Ports müssen vor dem Start frei sein.
-
 | Dienst | Port | Adresse |
 | --- | --- | --- |
 | Frontend | `5173` | [http://localhost:5173](http://localhost:5173) |
 | Backend (API-Dokumentation) | `8000` | [http://localhost:8000/docs](http://localhost:8000/docs) |
 | PostgreSQL | `5432` | `localhost:5432` |
-
-### Anmeldedaten
 
 | Rolle | E-Mail-Adresse | Passwort |
 | --- | --- | --- |
@@ -58,23 +50,7 @@ Die aufgeführten Ports müssen vor dem Start frei sein.
 | Benutzer | `ben@example.com` | `1234` |
 | Benutzer | `mia@example.com` | `1234` |
 
-### Backend-Tests
-
-Für die lokalen Tests wird Python 3.12 mit `venv` empfohlen. Unter Ubuntu und Debian ist gegebenenfalls das Paket `python3-venv` erforderlich. Unter Windows muss `python` in PowerShell verfügbar sein.
-Die Befehle im Hauptverzeichnis des Projekts ausführen. Die Testskripte richten `backend/.venv` ein und führen `pytest` aus.
-
-```bash
-# Linux
-cd docker
-bash test.sh
-
-# Windows
-cd docker
-cmd /c test.bat
-```
-
-## Dokumentation
-TODO Einleitung
+---
 
 ### Projektstruktur
 > Wichtige PRs:
@@ -108,6 +84,37 @@ Der Quellcode unterteilt sich in folgende Hauptbereiche:
 | [`backend/src/database_operations/`](backend/src/database_operations/) | Skripte zum Anlegen, Befüllen und Löschen des Datenbankschemas |
 | [`backend/tests/`](backend/tests/) | Automatisierte Backend-Tests |
 | [`docker/`](docker/) | Compose-Konfigurationen sowie Start- und Testskripte |
+
+---
+
+### Automatisierte Tests
+> Wichtige PRs:
+> [#26](https://github.com/HenkZimmermann/PWE-2026Q4/pull/26)
+
+Als Teil der Entwicklung kommen automatisierte Backend-tests zum Einsatz. Sie sollen sicherstelen, dass 
+Anfragen an das Backend korrekt ausgeführt werden und die Ergebnisse wie erwartet sind. So können ungewollte
+oder vergessen Änderungen schneller Erkannt und identifiziert werden. Die Backend-Tests verwenden als
+Framework ```pytest``` und liegen im Ordner [`backend/tests/`](backend/tests/), wobei sie thematisch auf
+mehrere Dateien afgeteilt sind. Sie prüfen unter anderem die Anmeldung, die Gültigkeit von JWTs, die
+Thread-Suche und das Bearbeiten, Löschen und Bewerten von Inhalten. Zusätzlich können über den mitgelieferten
+`TestClient` von FastAPI auf die Routen vollständig simuliert aufgerufen werden ohne das Backend starten zu müssen. Die Tests ersetzen dabei Datenbankzugriffe durch Testobjekte und benötigen daher auch keine laufende PostgreSQL-Instanz.
+
+#### Ausführung
+Für die lokalen Tests wird Python 3.12 mit `venv` vorrausgesetzt. Unter Ubuntu und Debian ist gegebenenfalls
+das Paket `python3-venv` erforderlich. Unter Windows muss `python` in PowerShell verfügbar sein.
+Die Testskripte richten `backend/.venv` ein und führen `pytest` aus mit allen Testfällen aus:
+
+```bash
+# Linux
+cd docker
+bash test.sh
+
+# Windows
+cd docker
+cmd /c test.bat
+```
+
+---
 
 ## Autoren
 - [Henk Zimmermann](https://github.com/HenkZimmermann)
