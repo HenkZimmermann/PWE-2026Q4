@@ -206,7 +206,7 @@ des Browsers zum Dashboard zurück, kann er an der vorherigen Scrollposition wei
 Ein Klick auf eine Gruppe öffnet die zugehörige Detailansicht. Dort werden die Kategorie, die Beschreibung und die Beiträge der ausgewählten Gruppe angezeigt. So kann sich der Nutzer vor dem Beitritt einen Eindruck davon verschaffen, welche Themen dort bereits diskutiert werden. Über einen Button kann er der Gruppe beitreten oder sie später wieder verlassen. Möchte er eine eigene Diskussion beginnen, kann er direkt aus dieser Ansicht einen Thread für diese Gruppe erstellen.
 Für Administratoren steht in der Detailansicht zusätzlich ein Button zum Löschen der Gruppe zur Verfügung. Beim Löschen werden die Mitgliedschaften in dieser Gruppe sowie alle dort veröffentlichten Threads entfernt. Das umfasst auch die Kommentare zu diesen Threads und die Bewertungen der betroffenen Beiträge und Kommentare.
 
-![Screenshot Gruppe](/documentation/screenshot_gruppe.png?raw=true "Screenshot Gruppe")
+![Screenshot Gruppe](/documentation/screenshot_gruppen.png?raw=true "Screenshot Gruppe")
 
 ## Autoren
 - [Henk Zimmermann](https://github.com/HenkZimmermann)
