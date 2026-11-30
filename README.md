@@ -146,7 +146,7 @@ die Treffer und ihre Gesamtzahl in PostgreSQL ab.
 Die Abfragen stehen in [search_threads.sql](backend/src/sections/thread/sql/search_threads.sql)
 und [search_users.sql](backend/src/sections/user/sql/search_users.sql). Die Vorschau entsteht im
 Frontend. [ThreadCard.jsx](frontend/src/page/ThreadCard.jsx) wandelt den Markdown-Text für die 
-Vorschau in der Card in Klartext um und markiert die Fundstellen.
+Vorschau in der Card in unformatierten Text um und markiert die Fundstellen.
 
 ### Dashboard
 > Wichtige PRs:
@@ -188,7 +188,15 @@ bereits geladenen Beiträge und die Scrollposition. Kehrt der Nutzer über die Z
 des Browsers zum Dashboard zurück, kann er an der vorherigen Scrollposition weiterlesen.
 
 ### Gruppen
-TODO Tim
+> Wichtige PRs:
+> [#32](https://github.com/HenkZimmermann/PWE-2026Q4/pull/32)
+> [#37](https://github.com/HenkZimmermann/PWE-2026Q4/pull/37)
+
+Über die Section Gruppen in der Sidebar gelangen die Nutzer unter ```/groups``` zur Gruppenübersicht des Forums. Für jede Gruppe wird angezeigt, wie viele Mitglieder sie hat und wie viele Beiträge dort bereits erstellt wurden. Über den *(+)*-Button öffnet sich ein Dialog zum Anlegen einer neuen Gruppe. Der Nutzer gibt dafür einen Gruppennamen und eine Kategorie an. Zusätzlich kann er eine Beschreibung hinterlegen, die anderen Mitgliedern erklärt, für welche Themen die Gruppe gedacht ist.
+Ein Klick auf eine Gruppe öffnet die zugehörige Detailansicht. Dort werden die Kategorie, die Beschreibung und die Beiträge der ausgewählten Gruppe angezeigt. So kann sich der Nutzer vor dem Beitritt einen Eindruck davon verschaffen, welche Themen dort bereits diskutiert werden. Über einen Button kann er der Gruppe beitreten oder sie später wieder verlassen. Möchte er eine eigene Diskussion beginnen, kann er direkt aus dieser Ansicht einen Thread für diese Gruppe erstellen.
+Für Administratoren steht in der Detailansicht zusätzlich ein Button zum Löschen der Gruppe zur Verfügung. Beim Löschen werden die Mitgliedschaften in dieser Gruppe sowie alle dort veröffentlichten Threads entfernt. Das umfasst auch die Kommentare zu diesen Threads und die Bewertungen der betroffenen Beiträge und Kommentare.
+
+![Screenshot Gruppe](/documentation/screenshot_gruppe.png?raw=true "Screenshot Gruppe")
 
 ## Autoren
 - [Henk Zimmermann](https://github.com/HenkZimmermann)
