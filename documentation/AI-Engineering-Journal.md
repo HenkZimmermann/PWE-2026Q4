@@ -98,7 +98,7 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "Wieso führt die onDelete Funktion keinen API Call aus?"
 
 
-### Emtwicklung (Tests)
+### Entwicklung (Tests)
 
 - "Welche Möglichkeiten für Tests würden in unser Projekt passen?"
 - "Gib mir ein paar Idee für erste Tests"
@@ -107,7 +107,7 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "Halte dich an das Schema der folgenden Tests, und generier Testfälle für das bearbeiten von threads und kommentaren [...]"
 - "Mach das gleiche auch für das Löschen"
 
-### Emtwicklung (Gruppen)
+### Entwicklung (Gruppen)
 
 - "Entwickel eine SQL Abfrage um die existierenden gruppen aus diesem Schema abzufragen [...]"
 - "Übertrag die styles der user Cards als neue Gruppen Card [...]"
@@ -122,6 +122,23 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "pass diese SQL Statements an, dass im aktuellen Schem die Gruppen und Inhalte richtig gelöscht werden [...]"
 - "Ich brauche hier einen weiteren Button für das Löschen, style den richtig rein [...]"
 - "Kriegen wir die Buttons in eine Reihe?"
+
+### Entwicklung (Docker)
+
+- "Ich habe noch nicht so oft mit Docker gearbeitet. Kannst du mir ein bisschen bei der Erstellung der Compose Dateien helfen? Hier mein aktueller Stand, die DB läuft schon. Wie mach ist das mit dem Backend jetz?"
+- "Kannst du mir eine standart compose.yaml für React Frontend erstellen, damit ich das als Grundlage für mein Projekt nehmen kann?"
+- "Ich habe für Frontend und Backend getrennte Composes. Wie fasse ich das alles in einer Compose gemeinsamen zusammen?"
+- "Wie schreibe ich eine start.bat, die die Container startet, auf die Datenbank wartet, das Schema anlegt die Beispieldaten lädt und anschließend die Logs anzeigt?"
+- "Nginx antwortet im Container auf Port 80, aber über die Server-IP auf Port 5173 bekomme ich einen Verbindungsfehler. Docker zeigt 5173->5173/tcp an. Wie muss ich das Portmapping ändern?"
+
+### Entwicklung (CI/CD Pipeline)
+
+- "Wie richte ich GitHub Actions für mein Forum ein? Wenn ich einen PR auf main erstelle, soll das React-Frontend gebaut werden und pytest meine Backend-Tests ausführen"
+- "Die CI läuft. Wie erweitere ich die Pipeline, damit er nach einem erfolgreichen Merge je ein Docker-Image für Frontend und Backend veröffentlicht, damit meine VM das automatisch ziehen kann?"
+- "GitHub überspringt den Job zum Veröffentlichen der Images. Woran erkenne ich, wann das ausgeführt wird"
+- "Wie binde ich die Images in Arcane ein? Gib mir bitte eine kleine Schritt für Schritt Anleitung und erkölre es relativ ausführlich. Ich habe davon noch nicht viel Ahnung."
+- "Arcane zeigt beim Frontend noch ein lokales Image an. Wie prüfe ich, ob das Projekt das main-Image aus der Registry verwendet? Ich kann das doch manuell mit Redeploy forcen oder?"
+- "Wie passe ich meine compose.prod.yaml an, damit Arcane die fertigen Frontend- und Backend-Images aus der GitHub Container Registry lädt und die Datenbank ihr bestehendes Volume weiterverwendet?"
 
 ## Details
 
