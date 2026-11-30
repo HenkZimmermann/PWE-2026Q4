@@ -61,29 +61,39 @@ cmd /c start.bat
 > [#7](https://github.com/HenkZimmermann/PWE-2026Q4/pull/7)
 > [#11](https://github.com/HenkZimmermann/PWE-2026Q4/pull/11)
 
-Das Projekt ist als Web-App unterteilt in zwei Hauptbereiche: Das Frontend und das Backend. Diese beiden
-Komponenten interagieren mithilfe einer REST-API.
+Das Projekt besteht aus einem **React-Frontend**, einem **FastAPI-Backend** und einer **PostgreSQL-Datenbank**. Das Frontend stellt die Benutzeroberfläche bereit und wird mit Vite gebaut. Der Datenaustausch mit dem Backend erfolgt über eine REST-API. Öffnet ein Nutzer beispielsweise einen Beitrag, sendet das Frontend eine Anfrage mit der Thread-ID an das Backend. Dieses liest die zugehörigen Daten aus PostgreSQL und gibt sie als JSON an das Frontend zurück. Dort werden sie in der Beitragsansicht dargestellt.
 
 #### Frontend
-Das Frontend nutzt React und wird mit Vite gebaut. Der Quellcode für das Frontend ist in ```frontend/src/``` zu finden.
-In ```frontend/public/``` finden sich öffentlich zugängliche Ressourcen der App, wie beispielsweise die Bilddatei für das Icon.
+Das Frontend ist nach den Bereichen des Forums gegliedert. Für Ansichten wie das Dashboard, die Benutzerübersicht und das Profil gibt es jeweils eine eigene sogenannte Section mit einer zugehörigen Route und , wenn nötig, Sub-Routen. Komponenten, die an mehreren Stellen verwendet werden, liegen im Verzeichnis ```page```. So kann dieselbe Statistikkomponente sowohl im eigenen Profil als auch beim Aufruf eines anderen Benutzers eingebunden werden. Die Funktionen für die Anfragen an das Backend sind im Verzeichnis ```api``` zusammengefasst.
 
-Der Quellcode unterteilt sich in folgende Hauptbereiche:
 | Verzeichnis | Inhalt |
 | --- | --- |
 | [`frontend/src/sections/`](frontend/src/sections/) | Ansichten des Forums aus der Sidebar / Module |
 | [`frontend/src/page/`](frontend/src/page/) | Wiederverwendbare Komponenten, z.B.: Thread Ansichten |
 | [`frontend/src/api/`](frontend/src/api/) | Funktionen für REST-Anfragen an das Backend |
+| [`frontend/public/`](frontend/public/) | Öffentliche Ressourcen wie Bilder |
 
 #### Backend
-Das Backend stellt die API mit FastAPI bereit und führt die SQL-Abfragen gegen PostgreSQL aus.
-Der Quellcode unterteilt sich in folgende Hauptbereiche:
+Auch das Backend ist nach den Sections organisiert. Die API-Routen, die Verarbeitung der Anfragen und die zugehörigen SQL-Abfragen sind unter ```backend/src/sections/``` dem jeweiligen Bereich zugeordnet. Die Skripte zum Einrichten der Datenbank und die automatisierten Tests liegen in eigenen Verzeichnissen.
+
 | Verzeichnis | Inhalt |
 | --- | --- |
 | [`backend/src/sections/`](backend/src/sections/) | API-Routen, Logik und SQL-Abfragen, gegliedert nach Funktion analog zum Frontend |
 | [`backend/src/database_operations/`](backend/src/database_operations/) | Skripte zum Anlegen, Befüllen und Löschen des Datenbankschemas |
 | [`backend/tests/`](backend/tests/) | Automatisierte Backend-Tests |
 | [`docker/`](docker/) | Compose-Konfigurationen sowie Start- und Testskripte |
+
+#### Heartbeat
+
+Nach der Anmeldung prüft das Forum regelmäßig, ob die Anwendung erreichbar ist. Schlagen zwei Prüfungen
+in Folge fehl, erscheint der Hinweis **Server derzeit nicht erreichbar**. Die Prüfungen laufen im Hintergrund
+weiter. Sobald beide Dienste wieder erreichbar sind, lädt der Browser die aktuelle Seite automatisch neu.
+Die React-Komponente [ConnectionMonitor.jsx](frontend/src/page/ConnectionMonitor.jsx) fragt den Frontend-Server
+und das Backend parallel ab. Beim Frontend prüft sie den Inhalt der statischen Datei
+[`health.txt`](frontend/public/health.txt). Das Backend prüft über [`/health`](backend/src/main.py) zusätzlich,
+ob es eine Verbindung zu PostgreSQL herstellen kann. Die Anfragen umgehen den Browsercache und haben ein
+Zeitlimit von vier Sekunden. Nach Abschluss einer Prüfung wartet die Komponente fünf Sekunden bis zur nächsten Prüfung. So soll verhindert werden, dass der User nicht weiss,
+warum die Anwendung nicht (richtig) reagiert in dem Fall. 
 
 ---
 
