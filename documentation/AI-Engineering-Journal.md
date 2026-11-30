@@ -131,7 +131,7 @@ zur schnellen Recherche und Analyse von Fehlern.
 - "Wie schreibe ich eine start.bat, die die Container startet, auf die Datenbank wartet, das Schema anlegt die Beispieldaten lädt und anschließend die Logs anzeigt?"
 - "Nginx antwortet im Container auf Port 80, aber über die Server-IP auf Port 5173 bekomme ich einen Verbindungsfehler. Docker zeigt 5173->5173/tcp an. Wie muss ich das Portmapping ändern?"
 
-### Entwicklung (CI/CD Pipeline)
+### Entwicklung CI/CD Pipeline
 
 - "Wie richte ich GitHub Actions für mein Forum ein? Wenn ich einen PR auf main erstelle, soll das React-Frontend gebaut werden und pytest meine Backend-Tests ausführen"
 - "Die CI läuft. Wie erweitere ich die Pipeline, damit er nach einem erfolgreichen Merge je ein Docker-Image für Frontend und Backend veröffentlicht, damit meine VM das automatisch ziehen kann?"
@@ -161,6 +161,19 @@ Hier werden ein paar Beispiele vom KI-Einsatz näher erklärt.
 > zur schnellen Untersuchung und, wenn möglich, zum Beheben dieser Fehler eingesetzt. Beispiele für verwendete Prompts stehen im Abschnitt
 > [Debugging von schweren Fehlern](#debugging-von-schweren-fehlern).
 
-## Reflektion
+#### 3. Übernahme von Routineaufgaben
 
-> TODO
+>Im Projekt gab es einige Aufgaben, bei denen der Aufbau bereits feststand und sich viele Arbeitsschritte wiederholten. Ein Beispiel dafür war das Erstellen der seed.sql, mit der die Datenbank für die lokale Entwicklung mit Beispieldaten befüllt wird. Auf Grundlage des Datenbankschemas hat die KI beispielsweise passende INSERT-Anweisungen für Benutzer, Gruppen, Threads etc. erstellt. Dabei mussten die Einträge zueinander passen, damit beispielsweise jeder Kommentar auf einen vorhandenen Thread und jeden Beitrag ein gültiger Autor verweist. So ließ sich der Aufwand für das manuelle Anlegen der Testdaten reduzieren und mehr Zeit für die Entwicklung und das Testen des Forums nutzen.
+
+#### 4. Einarbeitung in Docker und CI/CD
+
+>Docker und CI/CD waren Themen, in die während des Projekts eine Einarbeitung erforderlich war. Die KI diente dabei als Unterstützung, um die einzelnen Schritte direkt am Forum nachzuvollziehen. Beim Erstellen der Compose-Dateien ließ sich beispielsweise anhand der eigenen Konfiguration verstehen, wie das Backend die Datenbank erreicht und wie die Portfreigabe das Frontend im Browser zugänglich macht. Auch der Aufbau der Pipeline erfolgte schrittweise. Zunächst wurden der Frontend-Build und die Backend-Tests in GitHub Actions eingebunden. Anschließend kamen die Veröffentlichung der Docker-Images und die Bereitstellung über Arcane hinzu. Gezielte Rückfragen zur Konfiguration und zu auftretenden Fehlern verkürzten die Einarbeitung. Gleichzeitig wurde durch die praktische Umsetzung nachvollziehbar, welchen Weg eine Änderung vom Pull Request bis zur laufenden Anwendung auf dem Server nimmt.
+Beispiele für verwendete Prompts stehen im Abschnitt
+> [Entwicklung CI/CD Pipeline](#Entwicklung-CI/CD-Piperline).
+
+## Reflexion
+
+> Bei früheren Projekten mit React hatten wir die Entwicklung zu großen Teilen der KI überlassen. Der persönliche Lernerfolg blieb dabei leider weitestgehend aus. Beim Forum haben wir uns daher entschieden Frontend und Backend größtenteils eigenständig zu  entwickelt. Dabei haben wir am meisten gelernt. Am Beispiel der Anmeldung konnten wir nachvollziehen, wie eine Anfrage von React über FastAPI bis zur Abfrage des Benutzerkontos in PostgreSQL verarbeitet wird.
+Zeit gespart hat uns die KI vor allem beim Erstellen der Beispieldaten für die seed.sql. Auch umfangreiche SQL-Abfragen haben wir gemeinsam mit der KI entwickelt. Für die Benutzerstatistiken haben wir festgelegt, welche Kennzahlen im Profil erscheinen sollen. Die KI hat uns dabei unterstützt, diese aus mehreren Tabellen in einer Abfrage zusammenzuführen. Beim Debugging halfen die Vorschläge meistens, die Fehlerursache stark einzugrenzen.
+Bei der Einarbeitung in Docker und die CI/CD-Pipeline hat uns die KI viel Rechercheaufwand abgenommen. Wir konnten Fragen direkt zu unseren Compose-Dateien und zum Actions Workflow stellen und Änderungen am eigenen Projekt ausprobieren. Gerade dadurch war der Lernerfolg hoch. Wir haben selbst nachvollzogen, wie die Container miteinander kommunizieren und wie eine Codeänderung die automatisierten Prüfungen durchläuft und schließlich als neue Version auf dem Server ankommt.
+Rückblickend lässt sich festhalten, dass der Einsatz von KI im Projekt für unseren persönlichen Lernerfolg sehr gut gewählt war. Durch die eigenständige Entwicklung der Kernfunktionen haben wir das Zusammenspiel von Frontend, Backend und Datenbank verstanden. Auf dieser Grundlage können wir KI in zukünftigen Projekten stärker einsetzen, weil wir ihre Vorschläge besser einordnen und anpassen können.
