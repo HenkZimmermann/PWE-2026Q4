@@ -116,6 +116,43 @@ cmd /c test.bat
 
 ---
 
+### Suche
+> Wichtige PRs:
+> [#14](https://github.com/HenkZimmermann/PWE-2026Q4/pull/14)
+> [#35](https://github.com/HenkZimmermann/PWE-2026Q4/pull/35)
+
+Die Section uche ist über die Seitenleiste und unter ```/search``` erreichbar. Sie bietet verschiedene Filter an: Ein Dropwdown
+unterscheidet zwischen der Suche nach **Benutzern** oder nach **Beiträgen**. Dabei werden die Namen
+der Benutzer oder der Titel und Inhalt des Suchtextes direkt über eine SQL Abfrage verglichen.
+Wird nach Beiträgen gesucht, kann zusätzlich eine bestimmte Gruppe ausgewählt werden, um diese zu durchsuchen.
+Die Suche findet auch Teile eines Wortes und ignoriert Groß- und Kleinschreibung.
+
+![Screenshot Suche](/documentation/screenshot_suche.png?raw=true "Screenshot Suche")
+
+Die Ergebnisliste zeigt die Gesamtzahl der Treffer und zunächst bis zu zehn Ergebnisse. Weitere
+Treffer lassen sich nach und nach über einen Button dazuladen. In Beitrags-Treffern wird der Suchbegriff im
+Titel und in der Textvorschau hervorgehoben. Bei einer Fundstelle im Beitrag zeigt die Vorschau den Text um diese Stelle. Ein Klick auf den Titel oder den Benutzernamen öffnet die jeweilige Detailseite des Beitrags oder Benutzers. 
+
+Wer von einem Treffer über die Zurück-Schaltfläche zur Suche zurückkehrt, sieht die zuvor geladenen
+Ergebnisse und landet wieder an derselben Scrollposition. Die Suche lässt sich auch als Lesezeichen
+im Browser speichern, weil die Adresse den Suchbegriff, die Suchart und einen gewählten Gruppenfilter enthält.
+
+#### Technischer Ablauf
+
+Die React-Komponente [SearchSection.jsx](frontend/src/sections/search/SearchSection.jsx) liest die
+Sucheinstellungen aus der Adresse und stößt die Anfrage an das FastAPI-Backend an. Das Backend fragt
+die Treffer und ihre Gesamtzahl in PostgreSQL ab.
+Die Abfragen stehen in [search_threads.sql](backend/src/sections/thread/sql/search_threads.sql)
+und [search_users.sql](backend/src/sections/user/sql/search_users.sql). Die Vorschau entsteht im
+Frontend. [ThreadCard.jsx](frontend/src/page/ThreadCard.jsx) wandelt den Markdown-Text für die 
+Vorschau in der Card in Klartext um und markiert die Fundstellen.
+
+### Dashboard
+TODO Tim
+
+### Gruppen
+TODO Tim
+
 ## Autoren
 - [Henk Zimmermann](https://github.com/HenkZimmermann)
 - [Tim Holtkötter](https://github.com/TymHolt)
