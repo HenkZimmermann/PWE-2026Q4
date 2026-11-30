@@ -7,7 +7,7 @@ Repository für das Uni-Modul **Projekt: Webenticklung**. Ziel dieses Projektes 
 ähnlich wie [Reddit](https://www.reddit.com/), zu entwickeln. Der Fokus liegt hierbau auf der Funktionalität des Forums. Das Forum ermöglicht einen weltweiten und
 interaktiven Austausch von unterschiedlichsten Themen und Personen.
 
-![Screenshot](/screenshot.jpg?raw=true "Screenshot")
+![Screenshot](/documentation/screenshot_dashboard.jpg?raw=true "Screenshot")
 
 ## Dokumentation
 
@@ -119,6 +119,7 @@ cmd /c test.bat
 ### Suche
 > Wichtige PRs:
 > [#14](https://github.com/HenkZimmermann/PWE-2026Q4/pull/14)
+> [#30](https://github.com/HenkZimmermann/PWE-2026Q4/pull/30)
 > [#35](https://github.com/HenkZimmermann/PWE-2026Q4/pull/35)
 
 Die Section uche ist über die Seitenleiste und unter ```/search``` erreichbar. Sie bietet verschiedene Filter an: Ein Dropwdown
@@ -148,7 +149,43 @@ Frontend. [ThreadCard.jsx](frontend/src/page/ThreadCard.jsx) wandelt den Markdow
 Vorschau in der Card in Klartext um und markiert die Fundstellen.
 
 ### Dashboard
-TODO Tim
+> Wichtige PRs:
+> [#10](https://github.com/HenkZimmermann/PWE-2026Q4/pull/10)
+> [#13](https://github.com/HenkZimmermann/PWE-2026Q4/pull/13)
+> [#13](https://github.com/HenkZimmermann/PWE-2026Q4/pull/18)
+> [#24](https://github.com/HenkZimmermann/PWE-2026Q4/pull/24)
+> [#30](https://github.com/HenkZimmermann/PWE-2026Q4/pull/30)
+
+Nach der Anmeldung gelangt der Nutzer als Landing-Page unter ```/``` zum Dashboard des
+Forums. Beim Aufruf der
+Section fordert das Frontend zunächst bis zu zehn Beiträge vom Backend an und zeigt diese
+nach dem Erstellzeitpunkt sortiert an, die neusten zuerst. Über den Gruppenfilter kann der
+Nutzer auswählen, ob er
+Beiträge aus allen Gruppen oder nur aus einer bestimmten Gruppe sehen möchte. Wechselt er 
+die Gruppe, lädt das Frontend die ersten zehn Beiträge für die neue Auswahl. Sind weitere 
+Beiträge vorhanden, lässt sich die Ansicht über den Button *Weitere Beiträge laden* 
+um bis zu zehn Beiträge erweitern.
+
+![Screenshot Dashboard](/documentation/screenshot_dashboard.jpg?raw=true "Screenshot Dashboard")
+
+Über den *(+)*-Button öffnet sich ein Dialog, in dem der Nutzer einen neuen Thread erstellen 
+kann. Diese Funktionalität ist auch an anderen Stellen angebunden. Dazu gibt er einen Titel und den Beitragstext ein und wählt die Gruppe aus, in der der
+Beitrag veröffentlicht werden soll. Beim Absenden übermittelt das Frontend die Angaben
+zusammen mit der Benutzer-ID aus dem UserContext an das Backend. Nach erfolgreicher 
+Erstellung lädt das Frontend die Beiträge für den aktuell ausgewählten Gruppenfilter erneut.
+Ein Klick auf den Titel eines Threads öffnet unter ```/threads/{threadId}``` die zugehörige 
+Detailansicht mit dem vollständigen Beitrag und seinen Kommentaren. Über den Namen des
+Autors kann auch die Profilansicht des Autors aufgerufen werden.
+
+![Screenshot Thread](/documentation/screenshot_thread.png?raw=true "Screenshot Thread")
+
+Der Nutzer kann den  Thread kommentieren oder direkt auf einen vorhandenen Kommentar antworten. Sowohl Beiträge
+als auch Kommentare unterstützen Markdown und können positiv oder negativ bewertet werden. 
+Jeder benutzer kann eine bewertung pro Beitrag abgeben.
+Autoren sowie Administratoren können ihre eigenen Inhalte bearbeiten oder löschen. 
+Beim Öffnen eines Threads merkt sich das Dashboard den Gruppenfilter, die Anzahl der
+bereits geladenen Beiträge und die Scrollposition. Kehrt der Nutzer über die Zurück-Funktion
+des Browsers zum Dashboard zurück, kann er an der vorherigen Scrollposition weiterlesen.
 
 ### Gruppen
 TODO Tim
